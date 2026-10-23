@@ -1,7 +1,7 @@
 import Hero from "@/components/public/hero";
 import About from "@/components/public/about";
 import Education from "@/components/public/education";
-import Achievements from "@/components/achievements";
+import Achievements from "@/components/public/achievements";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
 import {

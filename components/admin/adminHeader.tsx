@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { MobileNav } from "@/components/public/mobile-nav";
-import { SettingsMenu } from "./settings-menu";
+import { SettingsMenu } from "../settings-menu";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 
 const adminNavLinks = [

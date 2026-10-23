@@ -77,34 +77,34 @@ export const educationContent = {
 export const achievementsContent = {
   hackathons: [
     {
-      title: "Winner",
+      title: "WINNER",
       event: "HackITM Company Edition Hackathon 2025",
       year: "2025",
       description:
-        "Led a highly collaborative team to build an AI-driven system focused on 'One Candidate, One Profile,' enabling intelligent candidate-JD matching using advanced resume analysis.",
+        "Led a team to build One Candidate, One Profile, an AI-powered system that matches candidates to job descriptions through resume parsing and semantic analysis.",
     },
     {
-      title: "1st Rank",
+      title: "1ST PLACE",
       event: "Cryptors 2025",
       year: "2025",
       description:
-        "Solved complex problem-solving and puzzle challenges, securing 1st place among 100+ participants.",
+        "Secured first place among 100+ competitors in timed algorithmic problem-solving and cryptographic puzzles.",
       certificateUrl: "#",
     },
     {
-      title: "2nd Rank",
+      title: "2ND PLACE",
       event: "CodeClash 2025",
       year: "2025",
       description:
-        "Ranked 2nd in competitive DSA coding contest, demonstrating strong algorithmic and analytical skills.",
+        "Finished second in a university-wide competitive programming contest centered on data structures and algorithms.",
       certificateUrl: "#",
     },
     {
-      title: "2nd Place",
+      title: "2ND PLACE",
       event: "Illuminati Hackathon 2025",
       year: "2025",
       description:
-        "Collaborated in a cross-functional team to design an innovative prototype 'LabSeva' that streamlines blood sample collection and delivers automated results via SMS and email.",
+        "Co-built 'LabSeva', a healthcare platform streamlining sample collection workflows with automated notification pipelines.",
       certificateUrl: "#",
     },
   ],

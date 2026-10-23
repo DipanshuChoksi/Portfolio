@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { AdminHeader } from "@/components/adminHeader";
+import { AdminHeader } from "@/components/admin/adminHeader";
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
     return (

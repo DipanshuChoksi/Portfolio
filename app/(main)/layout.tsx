@@ -1,5 +1,5 @@
 import Header from "@/components/public/header";
-import Footer from "@/components/footer";
+import Footer from "@/components/public/footer";
 import { getAuthStatus } from "@/app/actions/auth";
 async function MainLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { isLoggedIn } = await getAuthStatus();
