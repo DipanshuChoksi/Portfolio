@@ -2,6 +2,7 @@ import Hero from "@/components/public/hero";
 import About from "@/components/public/about";
 import Education from "@/components/public/education";
 import Achievements from "@/components/public/achievements";
+import Certifications from "@/components/public/certifications";
 import Projects from "@/components/projects";
 import Skills from "@/components/skills";
 import {
@@ -42,6 +43,7 @@ export default async function Home() {
       <Hero heroContent={heroContent} />
       <About aboutContent={aboutContent} />
       <Achievements achievementsContent={achievementsContent} />
+      <Certifications certifications={achievementsContent.certifications} />
       <Projects projectsContent={projectSection} />
       <Skills skillsContent={skillContent} />
       <Education educationContent={educationContent} />

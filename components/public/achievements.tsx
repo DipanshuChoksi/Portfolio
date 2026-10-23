@@ -6,27 +6,16 @@ export default function Achievements({
 }: {
   achievementsContent: achievementsSection;
 }) {
-  const allItems = [
-    ...achievementsContent.hackathons.map((h) => ({
-      badge: h.title,
-      heading: h.event,
-      year: h.year,
-      description: h.description,
-      certificateUrl: h.certificateUrl,
-      type: "Competition",
-    })),
-    // ...achievementsContent.certifications.map((c) => ({
-    //   badge: c.issuer,
-    //   heading: c.title,
-    //   year: c.year,
-    //   description: c.description,
-    //   certificateUrl: c.certificateUrl,
-    //   type: "Certification",
-    // })),
-  ];
+  const items = achievementsContent.hackathons.map((h) => ({
+    badge: h.title,
+    heading: h.event,
+    year: h.year,
+    description: h.description,
+    certificateUrl: h.certificateUrl,
+  }));
 
-  const featured = allItems[0];
-  const remaining = allItems.slice(1);
+  const featured = items[0];
+  const remaining = items.slice(1);
 
   return (
     <section

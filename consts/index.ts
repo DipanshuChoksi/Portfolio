@@ -16,7 +16,12 @@ export const navLinks: NavItem[] = [
       {
         href: "/#achievements",
         label: "Achievements",
-        description: "Hackathons, Certifications, and more",
+        description: "Competitions, hackathons & awards",
+      },
+      {
+        href: "/#certifications",
+        label: "Certifications & Learning",
+        description: "Certifications & Learning",
       },
       {
         href: "/#projects",
@@ -114,15 +119,17 @@ export const achievementsContent = {
       issuer: "Namaste Dev",
       year: "2024",
       description:
-        "Learnt to build a resilient, well-tested, performant backend using NodeJS and implemented a webapp for developers to connect based on their interests.",
+        "Learned to build resilient, well-tested Node.js backends and developed a web app connecting developers based on shared interests.",
       certificateUrl: "#",
     },
     {
-      title: "DSA & Aptitude",
+      title: "Data Structures & Algorithms",
       issuer: "TakeUForward",
-      year: "Ongoing",
+      year: "2026",
       description:
-        "Actively upskilling in DSA and Aptitude via Take U Forward, improving analytical thinking and algorithmic problem-solving.",
+        "Currently practicing data structures, algorithms, and aptitude problems to strengthen analytical thinking and problem-solving.",
+      certificateUrl: "#",
+
     },
   ],
 };
