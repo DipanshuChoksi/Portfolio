@@ -20,6 +20,8 @@ export interface projectSection {
 export interface project {
   title: string;
   description: string;
+  problem?: string;
+  engineering?: string;
   image: string;
   tags: string[];
   slug?: string;

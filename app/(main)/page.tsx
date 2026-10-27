@@ -10,6 +10,7 @@ import {
   achievementsContent,
   educationContent,
   heroContent,
+  projectContent,
   skillContent,
 } from "@/consts";
 
@@ -21,22 +22,33 @@ import { project, projectSection } from "@/interfaces";
 
 export default async function Home() {
   await connectDB();
-  const projects = await Project.find({}).sort({ createdAt: -1 }).lean();
+  const dbProjects = await Project.find({}).sort({ createdAt: -1 }).lean();
 
-  const formattedProjects = projects.map((p: project) => ({
+  const formattedDbProjects = dbProjects.map((p: any) => ({
     title: p.title,
     description: p.description,
+    problem: p.problem,
+    engineering: p.engineering,
     image: p.image,
     tags: p.tags,
+    slug: p.slug,
     links: p.links,
     status: p.status,
-  }))
+  }));
+
+  // Combine DB projects and static projects, preventing duplicate titles
+  const existingTitles = new Set(formattedDbProjects.map((p) => p.title.toLowerCase().trim()));
+  const mergedProjects = [
+    ...formattedDbProjects,
+    ...projectContent.projects.filter(
+      (p) => !existingTitles.has(p.title.toLowerCase().trim())
+    ),
+  ];
 
   const projectSection: projectSection = {
-    description: "A comprehensive list of my side projects.",
-    projects: formattedProjects,
-  }
-    ;
+    description: "A selection of things I've designed, built, and learned from.",
+    projects: mergedProjects,
+  };
   return (
     <main className="flex-1 Home">
       <SnapEnforcer />

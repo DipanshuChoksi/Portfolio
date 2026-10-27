@@ -138,51 +138,67 @@ export const projectContent: projectSection = {
   description:
     "Here are some of my recent projects. Each one showcases different technologies and problem-solving approaches.",
   projects: [
-    {
-      title: "Influx",
-      description:
-        "A offline media server that let's you stream and share audio, video and files accross a group of devices inspired by Jellyfin.",
-      image: "/placeholder.svg",
-      tags: ["React", "Node.js", "MongoDB", "TypeScript"],
-      links: {
-        github: "https://github.com/DipanshuChoksi/Influx",
-        live: "/#",
-      },
-      status: "Active",
-    },
+    // {
+    //   title: "Influx",
+    //   description:
+    //     "An offline-first local media server that streams and syncs audio, video, and files across personal devices without internet connectivity.",
+    //   problem:
+    //     "Centralized cloud streaming often fails in low-bandwidth or offline environments and risks data privacy across personal media libraries.",
+    //   engineering:
+    //     "Engineered chunked multi-threaded streaming, automatic mDNS peer discovery, and an optimized local metadata cache for sub-100ms playback startup.",
+    //   image: "/placeholder.svg",
+    //   tags: ["React", "Node.js", "MongoDB", "TypeScript"],
+    //   links: {
+    //     github: "https://github.com/DipanshuChoksi/Influx",
+    //     live: "https://github.com/DipanshuChoksi/Influx",
+    //   },
+    //   status: "Active",
+    // },
     {
       title: "CLario",
       description:
-        "An AI-powered newsletter intelligence platform that extracts, summarizes, organizes, and delivers insights from newsletters and email feeds.",
-      image: "/placeholder.svg",
+        "An AI-powered newsletter intelligence platform that extracts, summarizes, and structures high-signal takeaways from multi-source email digests.",
+      problem:
+        "Developers and operators drown in cluttered newsletter inboxes with redundant information and fragmented reading experiences.",
+      engineering:
+        "Built resilient asynchronous webhook parsing pipelines, LLM-based structured entity extraction, and automated weekly digest delivery.",
+      image: "/projects/project1.png",
       tags: ["Next.js", "TypeScript", "Node.js", "AI"],
       links: {
         github: "https://github.com/DipanshuChoksi/CLario",
-        live: "/#",
+        live: "https://github.com/DipanshuChoksi/CLario",
       },
       status: "Active",
     },
-    {
-      title: "DC-Tools",
-      description:
-        "A modular developer infrastructure toolkit for ingestion, extraction, automation, AI workflows, and scalable developer productivity systems.",
-      image: "/placeholder.svg",
-      tags: ["TypeScript", "Node.js", "Monorepo", "Infrastructure"],
-      links: {
-        github: "https://github.com/DipanshuChoksi/DC-Tools",
-        live: "/#",
-      },
-      status: "Active",
-    },
+    // {
+    //   title: "DC-Tools",
+    //   description:
+    //     "A modular developer infrastructure toolkit for ingestion, automation, and AI workflows.",
+    //   problem:
+    //     "Repetitive ingestion and pipeline plumbing across internal services slows down iterative software development.",
+    //   engineering:
+    //     "Architected a pluggable TypeScript monorepo with CLI automation, robust error boundaries, and benchmarked ingestion throughput.",
+    //   image: "/placeholder.svg",
+    //   tags: ["TypeScript", "Node.js", "Monorepo", "Infrastructure"],
+    //   links: {
+    //     github: "https://github.com/DipanshuChoksi/DC-Tools",
+    //     live: "https://github.com/DipanshuChoksi/DC-Tools",
+    //   },
+    //   status: "Active",
+    // },
     {
       title: "RIP",
       description:
-        "A modern content ingestion and processing pipeline focused on extracting, transforming, and organizing data from multiple sources efficiently.",
-      image: "/placeholder.svg",
+        "A content ingestion pipeline extracting, transforming, and organizing semantic resume data.",
+      problem:
+        "Unstructured resume PDFs produce high error rates and lost context during keyword-only applicant tracking.",
+      engineering:
+        "Implemented semantic parsing with fallback heuristic extraction, normalized schema validation, and vector embedding indexing.",
+      image: "/projects/project2.png",
       tags: ["TypeScript", "Node.js", "Data Pipeline", "Backend"],
       links: {
         github: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
-        live: "/#",
+        live: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
       },
       status: "Active",
     },
