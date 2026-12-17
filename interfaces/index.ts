@@ -20,6 +20,8 @@ export interface projectSection {
 export interface project {
   title: string;
   description: string;
+  problem?: string;
+  engineering?: string;
   image: string;
   tags: string[];
   slug?: string;
@@ -43,8 +45,16 @@ export interface heroSection {
 }
 
 export interface skillsSection {
+  title?: string;
+  tagline?: string;
   description: string;
-  skills_items: { category: string; skills: string[] }[];
+  skills_items: {
+    category: string;
+    subtitle?: string;
+    icon?: string;
+    skills: string[];
+  }[];
+  principles?: string[];
 }
 
 export type aboutSection = string[];
@@ -63,5 +73,16 @@ export interface achievementsSection {
     year: string;
     description: string;
     certificateUrl?: string;
+  }[];
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+  description?: string;
+  children?: {
+    label: string;
+    href: string;
+    description?: string;
   }[];
 }

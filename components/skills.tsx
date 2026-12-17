@@ -1,47 +1,73 @@
 import { skillsSection } from "@/interfaces";
+import { Server, Database, Layers, Terminal } from "lucide-react";
 
 export default function Skills({ skillsContent }: { skillsContent: skillsSection }) {
+  const getCategoryIcon = (iconName?: string) => {
+    switch (iconName) {
+      case "server":
+        return <Server className="h-5 w-5 text-foreground/80 shrink-0" />;
+      case "database":
+        return <Database className="h-5 w-5 text-foreground/80 shrink-0" />;
+      case "layers":
+        return <Layers className="h-5 w-5 text-foreground/80 shrink-0" />;
+      case "terminal":
+        return <Terminal className="h-5 w-5 text-foreground/80 shrink-0" />;
+      default:
+        return null;
+    }
+  };
+
   return (
     <section
       id="skills"
-      className="border-b border-border min-h-[80vh] py-20 flex items-center bg-background/50 snap-start"
+      className="relative min-h-screen py-20 flex flex-col justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full">
-        <div className="mb-16 animate-in slide-in-from-bottom-4 duration-700">
-          <h2 className="text-3xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-linear-to-r from-primary to-accent inline-block">
-            Skills & Technologies
+      <div className="mx-auto max-w-6xl w-full">
+        {/* Section Header */}
+        <div className="mb-6 sm:mb-8 animate-in slide-in-from-bottom-8 fade-in duration-1000">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
+            {skillsContent.title || "Skills & Technologies"}
           </h2>
-          <div className="h-1.5 w-20 bg-primary rounded-full mb-6"></div>
-          <p className="text-muted-foreground max-w-2xl text-base sm:text-lg">
+          <div className="h-1 w-16 bg-primary rounded-full mb-2"></div>
+          <p className="text-muted-foreground text-xs sm:text-sm">
             {skillsContent.description}
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {skillsContent.skills_items.map((category, index) => (
+        {/* 2x2 Skills Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          {skillsContent.skills_items.map((item) => (
             <div
-              key={category.category}
-              className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card/20 backdrop-blur-md p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/50 animate-in slide-in-from-bottom-6"
-              style={{ animationDelay: `${index * 100}ms`, animationFillMode: "both" }}
+              key={item.category}
+              className="rounded-2xl border border-[#242424] bg-card/40 backdrop-blur-md p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
             >
-              <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 z-0 pointer-events-none"></div>
-
-              <div className="relative z-10">
-                <h3 className="mb-5 text-xl font-bold group-hover:text-primary transition-colors flex items-center gap-2">
-                  <span className="w-1.5 h-6 rounded-full bg-primary/40 group-hover:bg-primary transition-colors"></span>
-                  {category.category}
-                </h3>
-
-                <div className="flex flex-wrap gap-2.5">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="inline-flex items-center rounded-lg bg-secondary/80 border border-border/50 px-3.5 py-1.5 text-sm font-medium text-foreground/90 cursor-default"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+              <div>
+                {/* Category Header with Icon & Title */}
+                <div className="flex items-center gap-2.5 mb-1.5">
+                  {getCategoryIcon(item.icon)}
+                  <h3 className="text-lg font-bold text-foreground tracking-tight">
+                    {item.category}
+                  </h3>
                 </div>
+
+                {/* Subtitle */}
+                {item.subtitle && (
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-5">
+                    {item.subtitle}
+                  </p>
+                )}
+              </div>
+
+              {/* Skill Badges */}
+              <div className="flex flex-wrap gap-2 mt-auto">
+                {item.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="inline-flex items-center rounded-full border border-border/40 bg-muted/70 px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground cursor-default"
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
           ))}

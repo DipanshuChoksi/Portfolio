@@ -1,20 +1,46 @@
-import { Mail, ExternalLink } from "lucide-react";
-import type { projectSection } from "../interfaces";
-
+import { Briefcase, Mail } from "lucide-react";
+import type { projectSection, NavItem, skillsSection } from "../interfaces";
 
 export const aboutContent = [
-  `I’m a passionate full-stack developer with a strong focus on building scalable, user-centric web applications and solving complex backend challenges. I enjoy turning ideas into real products that are not only functional but also efficient, maintainable, and impactful. My journey in software development has been driven by curiosity, consistency, and a deep interest in understanding how systems work beneath the surface.
-My expertise primarily lies in backend development with hands-on experience in technologies like JavaScript, Node.js, Express.js, MongoDB, SQL, and modern frontend tools like React, Next.js, Tailwind CSS, and shadcn/ui. I love designing clean architectures, optimizing performance, and building systems that can scale reliably. Alongside development, I continuously strengthen my problem-solving skills through Data Structures and Algorithms and core computer science subjects like OS, DBMS, CN, and system design.`,
+  `I'm a full-stack developer with a strong focus on backend engineering and scalable systems. I enjoy turning complex problems into reliable software that's efficient, maintainable, and intuitive to use.`,
+  `I care about understanding how systems work beneath the surface, designing clean abstractions, and making thoughtful engineering decisions. For me, good software isn't just about getting things working; it's about building them well.`,
+  `I'm interested in the deeper principles behind reliable software, from computer science fundamentals to system design. I apply what I learn by building applications that are robust, maintainable, and useful.`,
 ];
 
-export const navLinks = [
+export const navLinks: NavItem[] = [
   { href: "/#hero", label: "Hero" },
   { href: "/#about", label: "About" },
-  { href: "/#achievements", label: "Achievements" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#education", label: "Education" },
-  { href: "/archieve", label: "Archive" },
+  {
+    label: "Highlights",
+    href: "/#highlights",
+    children: [
+      {
+        href: "/#achievements",
+        label: "Achievements",
+        description: "Competitions, hackathons & awards",
+      },
+      {
+        href: "/#certifications",
+        label: "Certifications & Learning",
+        description: "Certifications & Learning",
+      },
+      {
+        href: "/#projects",
+        label: "Projects",
+        description: "Featured builds & open-source work",
+      },
+      {
+        href: "/#skills",
+        label: "Skills",
+        description: "Tech stack, languages & tools",
+      },
+      {
+        href: "/#education",
+        label: "Education",
+        description: "Academic degree & coursework",
+      },
+    ],
+  },
 ];
 
 export const socialsArr = [
@@ -41,9 +67,9 @@ export const educationContent = {
     {
       school: "ITM(sls) Baroda University",
       degree: "Bachelor of Computer Science Engineering",
-      period: "2022 - June 2026",
+      period: "2022 - 2026",
       description:
-        "Expected to graduate in june 2026 with focus on software engineering, data structures, and distributed systems.",
+        "Graduated June 2026 with focus on software engineering, data structures, and distributed systems.",
     },
     {
       school: "Sarwa Mangal School",
@@ -56,52 +82,53 @@ export const educationContent = {
 export const achievementsContent = {
   hackathons: [
     {
-      title: "Winner",
+      title: "WINNER",
       event: "HackITM Company Edition Hackathon 2025",
       year: "2025",
       description:
-        "Led a highly collaborative team to build an AI-driven system focused on 'One Candidate, One Profile,' enabling intelligent candidate-JD matching using advanced resume analysis.",
+        "Led a team to build One Candidate, One Profile, an AI-powered system that matches candidates to job descriptions through resume parsing and semantic analysis.",
     },
     {
-      title: "1st Rank",
+      title: "1ST PLACE",
       event: "Cryptors 2025",
       year: "2025",
       description:
-        "Solved complex problem-solving and puzzle challenges, securing 1st place among 100+ participants.",
+        "Secured first place among 100+ competitors in timed algorithmic problem-solving and cryptographic puzzles.",
       certificateUrl: "#",
     },
     {
-      title: "2nd Rank",
+      title: "2ND PLACE",
       event: "CodeClash 2025",
       year: "2025",
       description:
-        "Ranked 2nd in competitive DSA coding contest, demonstrating strong algorithmic and analytical skills.",
+        "Finished second in a university-wide competitive programming contest centered on data structures and algorithms.",
       certificateUrl: "#",
     },
     {
-      title: "2nd Place",
+      title: "2ND PLACE",
       event: "Illuminati Hackathon 2025",
       year: "2025",
       description:
-        "Collaborated in a cross-functional team to design an innovative prototype 'LabSeva' that streamlines blood sample collection and delivers automated results via SMS and email.",
+        "Co-built 'LabSeva', a healthcare platform streamlining sample collection workflows with automated notification pipelines.",
       certificateUrl: "#",
     },
   ],
   certifications: [
     {
-      title: "NamsteNodeJS",
+      title: "NamasteNodeJS",
       issuer: "Namaste Dev",
       year: "2024",
       description:
-        "Learnt to build a resilient, well-tested, performant backend using NodeJS and implemented a webapp for developers to connect based on their interests.",
+        "Learned to build resilient, well-tested Node.js backends and developed a web app connecting developers based on shared interests.",
       certificateUrl: "#",
     },
     {
-      title: "DSA & Aptitude",
+      title: "Data Structures & Algorithms",
       issuer: "TakeUForward",
-      year: "Ongoing",
+      year: "2026",
       description:
-        "Actively upskilling in DSA and Aptitude via Take U Forward, improving analytical thinking and algorithmic problem-solving.",
+        "Currently practicing data structures, algorithms, and aptitude problems to strengthen analytical thinking and problem-solving.",
+      certificateUrl: "#",
     },
   ],
 };
@@ -110,54 +137,69 @@ export const projectContent: projectSection = {
   description:
     "Here are some of my recent projects. Each one showcases different technologies and problem-solving approaches.",
   projects: [
+    // {
+    //   title: "Influx",
+    //   description:
+    //     "An offline-first local media server that streams and syncs audio, video, and files across personal devices without internet connectivity.",
+    //   problem:
+    //     "Centralized cloud streaming often fails in low-bandwidth or offline environments and risks data privacy across personal media libraries.",
+    //   engineering:
+    //     "Engineered chunked multi-threaded streaming, automatic mDNS peer discovery, and an optimized local metadata cache for sub-100ms playback startup.",
+    //   image: "/placeholder.svg",
+    //   tags: ["React", "Node.js", "MongoDB", "TypeScript"],
+    //   links: {
+    //     github: "https://github.com/DipanshuChoksi/Influx",
+    //     live: "https://github.com/DipanshuChoksi/Influx",
+    //   },
+    //   status: "Active",
+    // },
     {
-      title: "Influx",
+      title: "Lucy",
       description:
-        "A offline media server that let's you stream and share audio, video and files accross a group of devices inspired by Jellyfin.",
-      image: "/placeholder.svg",
-      tags: ["React", "Node.js", "MongoDB", "TypeScript"],
+        "An AI-powered developer learning platform that ingests YouTube videos, generates structured active-recall markdown notes, and syncs them directly to your GitHub (Obsidian vault) or AWS S3.",
+      problem:
+        "Developers watching long technical talks and tutorials struggle to turn passive video consumption into structured, searchable, and reviewable notes without manual note-taking.",
+      engineering:
+        "Built an async Redis/BullMQ ingestion pipeline with Gemini LLM note generation, per-user encrypted API keys, a unified StorageAdapter/Factory for GitHub and S3, and a Next.js + BlockNote reader/editor with selection-based reading bookmarks.",
+      image: "/projects/project1.png",
+      tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis", "AI"],
       links: {
-        github: "https://github.com/DipanshuChoksi/Influx",
-        live: "/#",
+        github: "https://github.com/DipanshuChoksi/Lucy",
       },
       status: "Active",
     },
-    {
-      title: "CLario",
-      description:
-        "An AI-powered newsletter intelligence platform that extracts, summarizes, organizes, and delivers insights from newsletters and email feeds.",
-      image: "/placeholder.svg",
-      tags: ["Next.js", "TypeScript", "Node.js", "AI"],
-      links: {
-        github: "https://github.com/DipanshuChoksi/CLario",
-        live: "/#",
-      },
-      status: "Active",
-    },
-    {
-      title: "DC-Tools",
-      description:
-        "A modular developer infrastructure toolkit for ingestion, extraction, automation, AI workflows, and scalable developer productivity systems.",
-      image: "/placeholder.svg",
-      tags: ["TypeScript", "Node.js", "Monorepo", "Infrastructure"],
-      links: {
-        github: "https://github.com/DipanshuChoksi/DC-Tools",
-        live: "/#",
-      },
-      status: "Active",
-    },
-    {
-      title: "RIP",
-      description:
-        "A modern content ingestion and processing pipeline focused on extracting, transforming, and organizing data from multiple sources efficiently.",
-      image: "/placeholder.svg",
-      tags: ["TypeScript", "Node.js", "Data Pipeline", "Backend"],
-      links: {
-        github: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
-        live: "/#",
-      },
-      status: "Active",
-    },
+    // {
+    //   title: "DC-Tools",
+    //   description:
+    //     "A modular developer infrastructure toolkit for ingestion, automation, and AI workflows.",
+    //   problem:
+    //     "Repetitive ingestion and pipeline plumbing across internal services slows down iterative software development.",
+    //   engineering:
+    //     "Architected a pluggable TypeScript monorepo with CLI automation, robust error boundaries, and benchmarked ingestion throughput.",
+    //   image: "/placeholder.svg",
+    //   tags: ["TypeScript", "Node.js", "Monorepo", "Infrastructure"],
+    //   links: {
+    //     github: "https://github.com/DipanshuChoksi/DC-Tools",
+    //     live: "https://github.com/DipanshuChoksi/DC-Tools",
+    //   },
+    //   status: "Active",
+    // },
+    // {
+    //   title: "RIP",
+    //   description:
+    //     "A content ingestion pipeline extracting, transforming, and organizing semantic resume data.",
+    //   problem:
+    //     "Unstructured resume PDFs produce high error rates and lost context during keyword-only applicant tracking.",
+    //   engineering:
+    //     "Implemented semantic parsing with fallback heuristic extraction, normalized schema validation, and vector embedding indexing.",
+    //   image: "/projects/project2.png",
+    //   tags: ["TypeScript", "Node.js", "Data Pipeline", "Backend"],
+    //   links: {
+    //     github: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
+    //     live: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
+    //   },
+    //   status: "Active",
+    // },
   ],
 };
 
@@ -165,49 +207,44 @@ export const heroContent = {
   name: "Dipanshu Choksi",
   role: "Software Engineer",
   image_path: "/me.jpeg",
-  description:
-    "I build beautiful, performant web applications with a focus on user experience and clean code. Passionate about open source and learning new frameworks and technologies.",
+  description: "I build the backend systems behind AI products",
   call_to_action: [
-    { name: "View My Work", url: "#projects", icon: ExternalLink },
+    { name: "View My Work", url: "#projects", icon: Briefcase },
     {
-      name: " Get in Touch",
+      name: "Get in Touch",
       url: "mailto:dipanshuchoksi@gmail.com",
       icon: Mail,
     },
   ],
 };
 
-export const skillContent = {
-  description:
-    "I have experience with a diverse set of technologies and tools that I leverage to build robust, scalable applications.",
+export const skillContent: skillsSection = {
+  title: "Skills & Technologies",
+  description: "The technologies and tools I use to build reliable, scalable applications.",
   skills_items: [
     {
-      category: "Languages",
-      skills: ["JavaScript", "TypeScript", "C++", "GoLang", "Python"],
-    },
-    {
-      category: "Frontend",
-      skills: ["React.js", "Next.js", "Tailwind CSS", "ShadCN"],
-    },
-    {
       category: "Backend",
-      skills: ["Node.js", "Express.js"],
+      subtitle: "APIs, services & architecture",
+      icon: "server",
+      skills: ["Node.js", "Express.js", "TypeScript"],
     },
     {
-      category: "Database",
+      category: "Databases",
+      subtitle: "Storage & data modeling",
+      icon: "database",
       skills: ["PostgreSQL", "MongoDB", "Redis"],
     },
     {
-      category: "Communication",
-      skills: ["GraphQL", "RabbitMQ", "Socket.io"],
+      category: "Frontend",
+      subtitle: "Interfaces & user experience",
+      icon: "layers",
+      skills: ["React", "Next.js", "Tailwind CSS"],
     },
     {
-      category: "DevOps",
-      skills: ["Docker", "Kubernetes"],
-    },
-    {
-      category: "Tools & Platforms",
-      skills: ["Git", "GitHub", "VS Code"],
+      category: "Tools & DevOps",
+      subtitle: "Development & deployment",
+      icon: "terminal",
+      skills: ["Git", "Docker", "GitHub"],
     },
   ],
 };

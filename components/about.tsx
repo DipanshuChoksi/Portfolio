@@ -1,10 +1,10 @@
 import { aboutSection } from "@/interfaces";
 
 const highlightPhrases = [
-  "full-stack developer",
-  "building scalable, user-centric web applications",
-  "designing clean architectures",
-  "optimizing performance",
+  "scalable applications",
+  "backend engineering",
+  "understanding"
+  // "performance optimization",
 ];
 
 function formatText(text: string) {
@@ -16,7 +16,7 @@ function formatText(text: string) {
       <span key={lineIndex} className="block mb-4 last:mb-0">
         {parts.map((part, i) =>
           highlightPhrases.some((p) => p.toLowerCase() === part.toLowerCase()) ? (
-            <span key={i} className="text-primary font-semibold">
+            <span key={i} className="text-foreground font-semibold">
               {part}
             </span>
           ) : (
@@ -32,23 +32,21 @@ export default function About({ aboutContent }: { aboutContent: aboutSection }) 
   return (
     <section
       id="about"
-      className="border-b border-border py-20 flex items-center bg-background/50 snap-start"
+      className="relative min-h-svh md:h-screen flex flex-col justify-start items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 pt-24 md:pt-40"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full">
-        <div className="mb-12 animate-in slide-in-from-bottom-8 fade-in duration-1000">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-3xl lg:text-3xl mb-4 text-transparent bg-clip-text bg-linear-to-r from-primary to-accent inline-block">
+      <div className="mx-auto max-w-6xl w-full">
+        <div className="mb-10 animate-in slide-in-from-bottom-8 fade-in duration-1000">
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-3xl lg:text-3xl mb-4 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
             About Me
           </h2>
           <div className="h-1.5 w-20 bg-primary rounded-full"></div>
         </div>
 
-        <div className="rounded-3xl border border-border bg-card/40 backdrop-blur-md p-8 md:p-12 max-w-4xl flex flex-col gap-6 shadow-xl transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 hover:border-primary/30 animate-in slide-in-from-bottom-12 fade-in delay-150 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-2 h-full bg-linear-to-b from-primary to-accent opacity-80"></div>
-
+        <div className="max-w-195 flex flex-col gap-6 text-[17px] sm:text-[18px] leading-[1.75] text-muted-foreground">
           {aboutContent.map((para, idx) => (
-            <p className="text-muted-foreground leading-relaxed text-lg sm:text-xl" key={idx}>
+            <div key={idx}>
               {formatText(para)}
-            </p>
+            </div>
           ))}
         </div>
       </div>
