@@ -41,7 +41,6 @@ export const navLinks: NavItem[] = [
       },
     ],
   },
-  { href: "/archieve", label: "Archive" },
 ];
 
 export const socialsArr = [

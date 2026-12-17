@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MobileNav } from "@/components/public/mobile-nav";
+import { MobileNav } from "@/components/mobile-nav";
 import { useState } from "react";
 import { navLinks } from "@/consts";
 import {
@@ -11,13 +11,13 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
   NavigationMenuContent,
-} from "../ui/navigation-menu";
+} from "./ui/navigation-menu";
 import useIntersectionObserver from "@/hooks/useIntersectionOberver";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
-import { SettingsMenu } from "../settings-menu";
+import { SettingsMenu } from "./settings-menu";
 
-export default function Header({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
+export default function Header() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const { activeSection, setActiveSection } = useIntersectionObserver();
   const pathname = usePathname();
@@ -154,21 +154,12 @@ export default function Header({ isLoggedIn = false }: { isLoggedIn?: boolean })
 
           {/* Right Section */}
           <div className="flex items-center gap-2 sm:gap-4">
-            <div className="hidden sm:block">
-              <Link
-                href="/connect"
-                className="inline-flex h-9 items-center justify-center rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary transition-all hover:bg-primary hover:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 hover:shadow-lg hover:shadow-primary/20"
-              >
-                Let&apos;s connect
-              </Link>
-            </div>
-
             <div className="hidden md:block">
-              <SettingsMenu isLoggedIn={isLoggedIn} />
+              <SettingsMenu />
             </div>
 
             {/* Mobile Menu Button */}
-            <MobileNav isOpen={isDrawerOpen} onOpenChange={setIsDrawerOpen} navLinks={navLinks} isLoggedIn={isLoggedIn} />
+            <MobileNav isOpen={isDrawerOpen} onOpenChange={setIsDrawerOpen} navLinks={navLinks} />
           </div>
         </div>
       </div>

@@ -3,24 +3,22 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../styles/globals.css";
 
-import { siteConfig } from "@/config";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
-import { Download } from "lucide-react";
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: siteConfig.name,
+  title: "Dipanshu Choksi",
   authors: [
     {
-      name: siteConfig.name,
+      name: "Dipanshu Choksi",
     },
   ],
-  creator: siteConfig.name,
-  description: siteConfig.description,
+  creator: "Dipanshu Choksi",
+  description: "Software engineer showcasing projects and expertise",
   keywords: [
     "Next.js",
     "React",
@@ -35,10 +33,10 @@ export const metadata: Metadata = {
     "Node.js",
   ],
   openGraph: {
-    description: siteConfig.description,
+    description: "Software engineer showcasing projects and expertise",
     locale: "en_US",
-    siteName: siteConfig.name,
-    title: siteConfig.name,
+    siteName: "Dipanshu Choksi",
+    title: "Dipanshu Choksi",
     type: "website",
   },
 };

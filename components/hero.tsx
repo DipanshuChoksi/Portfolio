@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { heroSection } from "@/interfaces";
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import { TypewriterRole } from "@/components/typewriter-role";
 
 export default function Hero({ heroContent }: { heroContent: heroSection }) {

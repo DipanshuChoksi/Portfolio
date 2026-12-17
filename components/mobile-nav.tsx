@@ -6,8 +6,6 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 import useIntersectionObserver from "@/hooks/useIntersectionOberver";
-import { login, logout } from "@/app/actions/auth";
-import { toast } from "sonner";
 
 import { NavItem } from "@/interfaces";
 
@@ -15,10 +13,9 @@ interface MobileNavProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   navLinks: NavItem[];
-  isLoggedIn?: boolean;
 }
 
-export function MobileNav({ isOpen, onOpenChange, navLinks, isLoggedIn = false }: MobileNavProps) {
+export function MobileNav({ isOpen, onOpenChange, navLinks }: MobileNavProps) {
   const { activeSection, setActiveSection } = useIntersectionObserver();
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
@@ -111,37 +108,10 @@ export function MobileNav({ isOpen, onOpenChange, navLinks, isLoggedIn = false }
                 );
               })}
 
-              {isLoggedIn && !pathname.startsWith("/admin") && (
-                <SheetClose asChild>
-                  <Link
-                    href="/admin/dashboard"
-                    className={`flex items-center rounded-lg px-4 py-3 text-base font-semibold transition-colors ${pathname.startsWith("/admin")
-                      ? "bg-primary/10 text-primary"
-                      : "text-foreground hover:bg-secondary/80"
-                      }`}
-                  >
-                    Admin Dashboard
-                  </Link>
-                </SheetClose>
-              )}
-              {!pathname.startsWith("/admin") && (
-                <SheetClose asChild>
-                  <Link
-                    href="/connect"
-                    className={`flex items-center rounded-lg px-4 py-3 text-base font-semibold transition-colors ${pathname.startsWith("/connect")
-                        ? "bg-primary/10 text-primary"
-                        : "text-foreground hover:bg-secondary/80"
-                      }`}
-                  >
-                    Contact Me
-                  </Link>
-                </SheetClose>
-              )}
-
               <SheetClose asChild>
                 <a
-                  href="/api/resume"
-                  download
+                  href="/Resume_Dipanshu_Choksi.pdf"
+                  download="Resume_Dipanshu_Choksi.pdf"
                   className="flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-foreground hover:bg-secondary/80 transition-colors"
                 >
                   <span>Find My Resume</span>
@@ -159,25 +129,6 @@ export function MobileNav({ isOpen, onOpenChange, navLinks, isLoggedIn = false }
                 {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                 <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
               </button>
-              <form
-                action={async () => {
-                  if (isLoggedIn) {
-                    await logout();
-                    toast.success("You have successfully logged out.");
-                  } else {
-                    await login();
-                  }
-                }}
-                className="w-full"
-              >
-                <button
-                  type="submit"
-                  className="flex items-center gap-3 w-full rounded-lg px-4 py-3 text-base font-semibold text-left text-primary hover:bg-primary/10 transition-colors"
-                >
-                  {isLoggedIn ? <LogOut className="h-5 w-5" /> : <LogIn className="h-5 w-5" />}
-                  <span>{isLoggedIn ? "Logout" : "Login"}</span>
-                </button>
-              </form>
             </div>
           </div>
         </SheetContent>
