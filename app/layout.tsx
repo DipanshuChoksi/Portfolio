@@ -52,7 +52,16 @@ export default function RootLayout({
       <body className="font-sans antialiased relative">
         <ThemeProvider attribute={"class"} defaultTheme="system" enableSystem>
           {children}
-          <Toaster richColors position="bottom-right" />
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              classNames: {
+                toast:
+                  "bg-card text-foreground border border-border shadow-xl backdrop-blur-md",
+                description: "text-muted-foreground",
+              },
+            }}
+          />
         </ThemeProvider>
         <Analytics />
       </body>

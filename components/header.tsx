@@ -77,7 +77,7 @@ export default function Header() {
                           {item.label}
                         </span>
                       </NavigationMenuTrigger>
-                      <NavigationMenuContent className="w-56 p-2 rounded-xl bg-popover/95 backdrop-blur-md border border-border shadow-lg">
+                      <NavigationMenuContent className="w-56 p-2 rounded-xl bg-neutral-100/95 dark:bg-neutral-900/95 backdrop-blur-xl border border-border/80 shadow-xl">
                         <ul className="flex flex-col gap-1">
                           {item.children.map((child, cIdx) => {
                             const isChildActive = child.href.startsWith("/#")

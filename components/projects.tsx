@@ -2,6 +2,7 @@
 
 import { projectSection } from "@/interfaces";
 import { Layers } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Projects({ projectsContent }: { projectsContent: projectSection }) {
   const allProjects = projectsContent.projects;
@@ -45,7 +46,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                 {featured.image && featured.image !== "/placeholder.svg" ? (
                   <img
                     src={
-                      "/projects/portfolio.png"
+                      "/projects/project1.png"
                     }
                     // featured.image.startsWith("http")
                     //   ? `/api/image?url=${encodeURIComponent(featured.image)}`
@@ -100,7 +101,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
 
                 {/* 4. Inspection Links */}
                 <div className="flex items-center gap-4 text-xs font-medium">
-                  {featured.links.live && featured.links.live !== "/#" && (
+                  {featured.links.live && featured.links.live !== "/#" ? (
                     <a
                       href={featured.links.live}
                       target="_blank"
@@ -109,8 +110,16 @@ export default function Projects({ projectsContent }: { projectsContent: project
                     >
                       Live Demo
                     </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => toast.info("Live demo will soon be available for this project.")}
+                      className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                    >
+                      Live Demo
+                    </button>
                   )}
-                  {featured.links.github && (
+                  {featured.links.github ? (
                     <a
                       href={featured.links.github}
                       target="_blank"
@@ -119,6 +128,14 @@ export default function Projects({ projectsContent }: { projectsContent: project
                     >
                       Source Code
                     </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => toast.info("Source code is private or not available for this project.")}
+                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                    >
+                      Source Code
+                    </button>
                   )}
                 </div>
               </div>
@@ -196,16 +213,33 @@ export default function Projects({ projectsContent }: { projectsContent: project
                       >
                         Explore project
                       </a>
-                    ) : proj.links.github ? (
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => toast.info("Live demo is not available for this project yet.")}
+                        className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                      >
+                        Explore project
+                      </button>
+                    )}
+                    {proj.links.github ? (
                       <a
                         href={proj.links.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground transition-colors duration-200 hover:underline"
+                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200 hover:underline"
                       >
                         Source
                       </a>
-                    ) : null}
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => toast.info("Source code is private or not available for this project.")}
+                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                      >
+                        Source
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

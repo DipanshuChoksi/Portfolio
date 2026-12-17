@@ -4,7 +4,7 @@ import type { projectSection, NavItem, skillsSection } from "../interfaces";
 export const aboutContent = [
   `I'm a full-stack developer with a strong focus on backend engineering and scalable systems. I enjoy turning complex problems into reliable software that's efficient, maintainable, and intuitive to use.`,
   `I care about understanding how systems work beneath the surface, designing clean abstractions, and making thoughtful engineering decisions. For me, good software isn't just about getting things working; it's about building them well.`,
-  `I'm interested in the deeper principles behind reliable software, from computer science fundamentals to system design. I apply what I learn by building applications that are robust, maintainable, and useful.`
+  `I'm interested in the deeper principles behind reliable software, from computer science fundamentals to system design. I apply what I learn by building applications that are robust, maintainable, and useful.`,
 ];
 
 export const navLinks: NavItem[] = [
@@ -67,9 +67,9 @@ export const educationContent = {
     {
       school: "ITM(sls) Baroda University",
       degree: "Bachelor of Computer Science Engineering",
-      period: "2022 - June 2026",
+      period: "2022 - 2026",
       description:
-        "Expected to graduate in june 2026 with focus on software engineering, data structures, and distributed systems.",
+        "Graduated June 2026 with focus on software engineering, data structures, and distributed systems.",
     },
     {
       school: "Sarwa Mangal School",
@@ -115,7 +115,7 @@ export const achievementsContent = {
   ],
   certifications: [
     {
-      title: "NamsteNodeJS",
+      title: "NamasteNodeJS",
       issuer: "Namaste Dev",
       year: "2024",
       description:
@@ -129,7 +129,6 @@ export const achievementsContent = {
       description:
         "Currently practicing data structures, algorithms, and aptitude problems to strengthen analytical thinking and problem-solving.",
       certificateUrl: "#",
-
     },
   ],
 };
@@ -155,18 +154,17 @@ export const projectContent: projectSection = {
     //   status: "Active",
     // },
     {
-      title: "CLario",
+      title: "Lucy",
       description:
-        "An AI-powered newsletter intelligence platform that extracts, summarizes, and structures high-signal takeaways from multi-source email digests.",
+        "An AI-powered developer learning platform that ingests YouTube videos, generates structured active-recall markdown notes, and syncs them directly to your GitHub (Obsidian vault) or AWS S3.",
       problem:
-        "Developers and operators drown in cluttered newsletter inboxes with redundant information and fragmented reading experiences.",
+        "Developers watching long technical talks and tutorials struggle to turn passive video consumption into structured, searchable, and reviewable notes without manual note-taking.",
       engineering:
-        "Built resilient asynchronous webhook parsing pipelines, LLM-based structured entity extraction, and automated weekly digest delivery.",
+        "Built an async Redis/BullMQ ingestion pipeline with Gemini LLM note generation, per-user encrypted API keys, a unified StorageAdapter/Factory for GitHub and S3, and a Next.js + BlockNote reader/editor with selection-based reading bookmarks.",
       image: "/projects/project1.png",
-      tags: ["Next.js", "TypeScript", "Node.js", "AI"],
+      tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis", "AI"],
       links: {
-        github: "https://github.com/DipanshuChoksi/CLario",
-        live: "https://github.com/DipanshuChoksi/CLario",
+        github: "https://github.com/DipanshuChoksi/Lucy",
       },
       status: "Active",
     },
@@ -186,22 +184,22 @@ export const projectContent: projectSection = {
     //   },
     //   status: "Active",
     // },
-    {
-      title: "RIP",
-      description:
-        "A content ingestion pipeline extracting, transforming, and organizing semantic resume data.",
-      problem:
-        "Unstructured resume PDFs produce high error rates and lost context during keyword-only applicant tracking.",
-      engineering:
-        "Implemented semantic parsing with fallback heuristic extraction, normalized schema validation, and vector embedding indexing.",
-      image: "/projects/project2.png",
-      tags: ["TypeScript", "Node.js", "Data Pipeline", "Backend"],
-      links: {
-        github: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
-        live: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
-      },
-      status: "Active",
-    },
+    // {
+    //   title: "RIP",
+    //   description:
+    //     "A content ingestion pipeline extracting, transforming, and organizing semantic resume data.",
+    //   problem:
+    //     "Unstructured resume PDFs produce high error rates and lost context during keyword-only applicant tracking.",
+    //   engineering:
+    //     "Implemented semantic parsing with fallback heuristic extraction, normalized schema validation, and vector embedding indexing.",
+    //   image: "/projects/project2.png",
+    //   tags: ["TypeScript", "Node.js", "Data Pipeline", "Backend"],
+    //   links: {
+    //     github: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
+    //     live: "https://github.com/DipanshuChoksi/RIP-Resume-Intelligence-Platform",
+    //   },
+    //   status: "Active",
+    // },
   ],
 };
 
@@ -209,8 +207,7 @@ export const heroContent = {
   name: "Dipanshu Choksi",
   role: "Software Engineer",
   image_path: "/me.jpeg",
-  description:
-    "I engineer robust backend architectures and scalable, user-centric web applications.",
+  description: "I build the backend systems behind AI products",
   call_to_action: [
     { name: "View My Work", url: "#projects", icon: Briefcase },
     {

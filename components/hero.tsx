@@ -1,19 +1,22 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { heroSection } from "@/interfaces";
-import { cn } from "cn";
+import { cn } from "@/lib/utils";
 import { TypewriterRole } from "@/components/typewriter-role";
+import { HeroSpotlight } from "@/components/hero-spotlight";
 
 export default function Hero({ heroContent }: { heroContent: heroSection }) {
   return (
     <section
       id="hero"
-      className="relative min-h-svh md:h-screen flex flex-col justify-center items-center snap-start px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-0"
+      className="group/hero relative min-h-[calc(100svh-3.5rem)] md:h-[calc(100vh-3.5rem)] flex flex-col justify-center items-center snap-start px-4 sm:px-6 lg:px-8 md:py-0 overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl w-full">
+      <HeroSpotlight />
+      <div className="mx-auto max-w-6xl w-full -mt-10 md:-mt-16">
         <div className="flex flex-col md:grid md:grid-cols-2 gap-3 sm:gap-8 md:gap-16 items-center justify-center">
           {/* Avatar */}
-          <div className="flex items-center justify-center order-first md:order-last animate-in slide-in-from-top-6 md:slide-in-from-right-8 fade-in duration-1000 delay-150 fill-mode-both">
+          <div className="flex items-center justify-center md:justify-end order-first md:order-last animate-in slide-in-from-top-6 md:slide-in-from-right-8 fade-in duration-1000 delay-150 fill-mode-both">
             <div className="relative flex items-center justify-center h-37 w-37 sm:h-52 sm:w-52 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full bg-linear-to-br from-primary/5 to-accent/5 p-1.5 sm:p-2.5 md:p-3.5 shadow-sm md:shadow-md shadow-primary/3">
               <Image
                 src={heroContent.image_path}
@@ -40,20 +43,34 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
 
             <div className="flex gap-3 sm:gap-4">
               {heroContent.call_to_action.map((item, idx) => (
-                <Link
-                  key={item.name}
-                  href={item.url}
-                  className={cn(
-                    "inline-flex items-center justify-center rounded-full text-sm font-semibold transition-all h-12 px-6 whitespace-nowrap active:scale-[0.97] active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                    idx === 0
-                      ? "bg-primary text-primary-foreground shadow-md hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
-                      : "border border-input bg-background hover:bg-accent/10 hover:text-primary hover:border-primary/50"
+                <Fragment key={item.name}>
+                  <Link
+                    href={item.url}
+                    className={cn(
+                      "inline-flex items-center justify-center rounded-full text-sm font-semibold transition-all h-12 px-6 whitespace-nowrap active:scale-[0.97] active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                      idx === 0
+                        ? "bg-primary text-primary-foreground shadow-md hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
+                        : "border border-input bg-background hover:bg-accent/10 hover:text-primary hover:border-primary/50"
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                  {idx === 0 && (
+                    <a
+                      href="/Resume_Dipanshu_Choksi.pdf"
+                      download="Resume_Dipanshu_Choksi.pdf"
+                      className="inline-flex items-center justify-center rounded-full text-sm font-semibold transition-all h-12 px-6 whitespace-nowrap active:scale-[0.97] active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background border border-input bg-background hover:bg-accent/10 hover:text-primary hover:border-primary/50"
+                    >
+                      Resume
+                    </a>
                   )}
-                >
-                  {item.name}
-                </Link>
+                </Fragment>
               ))}
             </div>
+
+            <p className="mt-5 text-xs sm:text-sm text-muted-foreground/80 tracking-wide">
+              Winner, HackITM · 1st, Cryptors · 2 × runner-up
+            </p>
           </div>
         </div>
       </div>

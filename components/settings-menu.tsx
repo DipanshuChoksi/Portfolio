@@ -17,7 +17,7 @@ export function SettingsMenu() {
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="p-2 hover:bg-secondary rounded-lg transition-colors flex items-center justify-center"
+      className="nav-link-underline p-2 transition-colors flex items-center justify-center text-muted-foreground hover:text-foreground focus:outline-none focus-visible:outline-none"
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
