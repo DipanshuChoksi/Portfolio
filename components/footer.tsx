@@ -12,7 +12,7 @@ export default function Footer() {
   );
 
   return (
-    <footer className="w-full border-t border-[#242424] bg-card/30 backdrop-blur-md relative overflow-hidden py-12 md:py-16 snap-start">
+    <footer className="w-full border-t border-[#242424] bg-card/30 backdrop-blur-md relative overflow-hidden py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-[#242424]/60">
           {/* Brand & Bio column */}
@@ -20,12 +20,12 @@ export default function Footer() {
             <div>
               <Link
                 href="/"
-                className="group inline-block text-xl font-bold tracking-tight text-foreground transition-transform hover:scale-105"
+                className="group inline-block text-lg font-medium md:text-xl whitespace-nowrap transition-all duration-300 hover:scale-105"
               >
-                <span className="text-primary group-hover:text-primary/80 transition-colors">{"< "}</span>
-                <span>dipanshu</span>
-                <span className="text-primary group-hover:text-primary/80 transition-colors">choksi</span>
-                <span className="text-primary group-hover:text-primary/80 transition-colors">{" />"}</span>
+                <span className="text-primary group-hover:text-accent transition-colors">{"< "}</span>
+                <span className="text-foreground tracking-tight">dipanshu</span>
+                <span className="text-primary group-hover:text-accent transition-colors">choksi</span>
+                <span className="text-primary group-hover:text-accent transition-colors">{" />"}</span>
               </Link>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-sm">
                 Software engineer focused on high-performance backend systems, clean architecture, and intuitive user experiences.
@@ -41,9 +41,10 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <div className="md:col-span-4">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+            <h4 className="text-base font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block mb-1.5">
               Navigation
             </h4>
+            <div className="h-0.5 w-8 bg-primary rounded-full mb-4"></div>
             <ul className="grid grid-cols-2 gap-2.5 text-sm">
               {quickLinks.slice(0, 8).map((link) => (
                 <li key={link.href}>
@@ -60,9 +61,10 @@ export default function Footer() {
 
           {/* Connect & Socials */}
           <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+            <h4 className="text-base font-extrabold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block mb-1.5">
               Connect
             </h4>
+            <div className="h-0.5 w-8 bg-primary rounded-full mb-4"></div>
             <ul className="space-y-2.5 text-sm">
               {socialsArr.map((social) => (
                 <li key={social.name}>

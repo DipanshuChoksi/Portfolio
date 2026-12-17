@@ -3,7 +3,6 @@
 import { Menu, Moon, Sun, LogIn, LogOut, FileText } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from "@/components/ui/sheet";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 import useIntersectionObserver from "@/hooks/useIntersectionOberver";
 
@@ -18,7 +17,6 @@ interface MobileNavProps {
 export function MobileNav({ isOpen, onOpenChange, navLinks }: MobileNavProps) {
   const { activeSection, setActiveSection } = useIntersectionObserver();
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
 
   return (
     <>
@@ -32,8 +30,11 @@ export function MobileNav({ isOpen, onOpenChange, navLinks }: MobileNavProps) {
       </button>
 
       {/* Mobile Navigation Sheet */}
-      <Sheet open={isOpen} onOpenChange={onOpenChange} >
-        <SheetContent side="right" className="w-75 sm:w-87.5 flex flex-col overflow-y-scroll">
+      <Sheet open={isOpen} onOpenChange={onOpenChange}>
+        <SheetContent
+          side="right"
+          className="w-75 sm:w-87.5 flex flex-col overflow-y-scroll bg-neutral-200/95 dark:bg-muted/95 backdrop-blur-xl"
+        >
           <SheetHeader>
             <SheetTitle className="text-2xl text-left">Menu</SheetTitle>
           </SheetHeader>
@@ -43,10 +44,10 @@ export function MobileNav({ isOpen, onOpenChange, navLinks }: MobileNavProps) {
                 if (item.children && item.children.length > 0) {
                   return (
                     <div key={item.label || idx} className="py-2">
-                      <div className="px-4 py-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                      <div className="px-4 py-2 text-base font-semibold text-foreground">
                         {item.label}
                       </div>
-                      <div className="flex flex-col pl-2 mt-1 space-y-1">
+                      <div className="flex flex-col border-l border-border/60 ml-4 pl-2 mt-1 space-y-1">
                         {item.children.map((child) => {
                           let isActive = false;
                           if (child.href.startsWith("/#") || child.href === "/") {
@@ -63,13 +64,16 @@ export function MobileNav({ isOpen, onOpenChange, navLinks }: MobileNavProps) {
                             <SheetClose asChild key={child.href}>
                               <Link
                                 href={child.href}
-                                className={`flex items-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${isActive
-                                    ? "bg-primary/10 text-primary"
-                                    : "text-foreground hover:bg-secondary/80"
-                                  }`}
+                                className={`flex items-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                                  isActive
+                                    ? "text-primary"
+                                    : "text-foreground"
+                                }`}
                                 onClick={() => setActiveSection(child.label.toLowerCase())}
                               >
-                                {child.label}
+                                <span className={`nav-link-underline w-fit ${isActive ? "active" : ""}`}>
+                                  {child.label}
+                                </span>
                               </Link>
                             </SheetClose>
                           );
@@ -96,30 +100,19 @@ export function MobileNav({ isOpen, onOpenChange, navLinks }: MobileNavProps) {
                   <SheetClose asChild key={item.href}>
                     <Link
                       href={item.href}
-                      className={`flex items-center rounded-lg px-4 py-3 text-base font-semibold transition-colors ${isActive
-                          ? "bg-primary/10 text-primary"
-                          : "text-foreground hover:bg-secondary/80"
-                        }`}
+                      className={`flex items-center rounded-lg px-4 py-3 text-base font-semibold transition-colors ${
+                        isActive ? "text-primary" : "text-foreground"
+                      }`}
                       onClick={() => setActiveSection(item.label.toLowerCase())}
                     >
-                      <span className="nav-link-underline w-fit">{item.label}</span>
+                      <span className={`nav-link-underline w-fit ${isActive ? "active" : ""}`}>
+                        {item.label}
+                      </span>
                     </Link>
                   </SheetClose>
                 );
               })}
             </nav>
-
-            <div className="flex flex-col space-y-1 pt-6 mt-6 border-t border-border/50">
-              <button
-                onClick={() => {
-                  setTheme(theme === "dark" ? "light" : "dark");
-                }}
-                className="flex items-center gap-3 w-full rounded-lg px-4 py-3 text-base font-semibold text-left text-foreground hover:bg-secondary/80 transition-colors"
-              >
-                {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-                <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
-              </button>
-            </div>
           </div>
         </SheetContent>
       </Sheet>

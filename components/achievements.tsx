@@ -63,7 +63,7 @@ export default function Achievements({
                 </p>
               </div>
 
-              {featured.certificateUrl ? (
+              {featured.certificateUrl && featured.certificateUrl !== "#" && featured.certificateUrl !== "/#" ? (
                 <div className="mt-auto pt-3 border-t border-[#242424]/60">
                   <a
                     href={featured.certificateUrl}
@@ -106,7 +106,7 @@ export default function Achievements({
                   </p>
                 </div>
 
-                {item.certificateUrl ? (
+                {item.certificateUrl && item.certificateUrl !== "#" && item.certificateUrl !== "/#" ? (
                   <div className="mt-auto pt-3 border-t border-[#242424]/60">
                     <a
                       href={item.certificateUrl}

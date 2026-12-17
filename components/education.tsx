@@ -41,11 +41,11 @@ export default function Education({ educationContent }: { educationContent: educ
                 </div>
               </div>
 
-              {education.description && (
+              {/* {education.description && (
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-2.5">
                   {education.description}
                 </p>
-              )}
+              )} */}
             </div>
           ))}
         </div>

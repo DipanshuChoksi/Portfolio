@@ -1,5 +1,3 @@
-import { Briefcase } from "lucide-react";
-
 interface ExperienceItem {
   role: string;
   company: string;
@@ -27,7 +25,7 @@ export default function Experience({
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}
-        <div className="mb-8 sm:mb-10">
+        <div className="mb-6 sm:mb-8">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
             {experienceContent.title || "Experience"}
           </h2>
@@ -38,54 +36,49 @@ export default function Experience({
         </div>
 
         {/* Experience Cards */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           {experienceContent.items.map((item) => (
             <div
               key={`${item.company}-${item.duration}`}
-              className="rounded-2xl border border-[#242424] bg-card/50 backdrop-blur-md p-6 sm:p-8 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141]"
+              className="rounded-xl border border-[#242424] bg-card/60 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
             >
-              {/* Top Row: Role, Company & Duration */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
-                    <Briefcase className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">
-                      {item.role}
-                    </h3>
-                    <p className="text-sm font-medium text-primary/90">
-                      {item.company}
-                    </p>
-                  </div>
+              <div>
+                {/* Top Row: Company Badge & Duration */}
+                <div className="flex items-center justify-between gap-4 mb-2.5">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
+                    {item.company}
+                  </span>
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    {item.duration}
+                  </span>
                 </div>
 
-                <span className="inline-flex items-center self-start sm:self-auto rounded-full border border-border/50 bg-muted/70 px-3 py-1 text-xs font-medium text-muted-foreground">
-                  {item.duration}
-                </span>
+                {/* Role */}
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground mb-2">
+                  {item.role}
+                </h3>
+
+                {/* Summary */}
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
+                  {item.summary}
+                </p>
+
+                {/* Highlights */}
+                <div className="space-y-2 mb-4">
+                  {item.highlights.map((point, idx) => (
+                    <p
+                      key={idx}
+                      className="text-xs sm:text-sm text-muted-foreground leading-relaxed"
+                    >
+                      {point}
+                    </p>
+                  ))}
+                </div>
               </div>
-
-              {/* Summary */}
-              <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-                {item.summary}
-              </p>
-
-              {/* Bullet Highlights */}
-              <ul className="space-y-2.5 mb-5">
-                {item.highlights.map((point, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground/90 leading-relaxed"
-                  >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/80" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
 
               {/* Tech Tags */}
               {item.tags && item.tags.length > 0 && (
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-border/30">
+                <div className="mt-auto pt-3 border-t border-[#242424]/60 flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}

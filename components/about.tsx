@@ -3,26 +3,41 @@ import { aboutSection } from "@/interfaces";
 const highlightPhrases = [
   "scalable applications",
   "backend engineering",
-  "understanding"
+  "understanding",
+  "two production products",
+  "part of software users never see"
   // "performance optimization",
 ];
 
 function formatText(text: string) {
   return text.split("\n").map((line, lineIndex) => {
-    const regex = new RegExp(`(${highlightPhrases.join("|")})`, "gi");
+    const tokens = [...highlightPhrases, "get in touch"];
+    const regex = new RegExp(`(${tokens.join("|")})`, "gi");
     const parts = line.split(regex);
 
     return (
       <span key={lineIndex} className="block mb-4 last:mb-0">
-        {parts.map((part, i) =>
-          highlightPhrases.some((p) => p.toLowerCase() === part.toLowerCase()) ? (
-            <span key={i} className="text-foreground font-semibold">
-              {part}
-            </span>
-          ) : (
-            part
-          )
-        )}
+        {parts.map((part, i) => {
+          if (part.toLowerCase() === "get in touch") {
+            return (
+              <a
+                key={i}
+                href="mailto:dipanshuchoksi@gmail.com"
+                className="nav-link-underline inline-block text-foreground/90 hover:text-foreground transition-colors"
+              >
+                {part}
+              </a>
+            );
+          }
+          if (highlightPhrases.some((p) => p.toLowerCase() === part.toLowerCase())) {
+            return (
+              <span key={i} className="text-foreground/90 font-normal">
+                {part}
+              </span>
+            );
+          }
+          return part;
+        })}
       </span>
     );
   });

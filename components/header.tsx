@@ -28,10 +28,8 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all duration-300 w-full border-b py-2",
-        isPastHero
-          ? "bg-background/70 backdrop-blur-xl border-border shadow-sm"
-          : "bg-transparent border-border"
+        "sticky top-0 z-50 transition-shadow duration-300 w-full border-b border-border bg-background/80 backdrop-blur-xl py-2",
+        isPastHero && "shadow-sm"
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -42,13 +40,8 @@ export default function Header() {
             className="group text-lg font-medium md:text-xl whitespace-nowrap transition-all duration-300 hover:scale-105"
           >
             <span className="text-primary group-hover:text-accent transition-colors">{"< "}</span>
-            <span className="hidden sm:inline">
-              <span className="text-foreground tracking-tight">dipanshu</span>
-              <span className="text-primary group-hover:text-accent transition-colors">choksi</span>
-            </span>
-            <span className="sm:hidden">
-              <span className="text-foreground tracking-tight">dipanshu</span>
-            </span>
+            <span className="text-foreground tracking-tight">dipanshu</span>
+            <span className="hidden sm:inline text-primary group-hover:text-accent transition-colors">choksi</span>
             <span className="text-primary group-hover:text-accent transition-colors">{" />"}</span>
           </Link>
 
@@ -98,7 +91,7 @@ export default function Header() {
                                     />
                                   }
                                   className={cn(
-                                    "group/dropdown-item flex flex-col gap-0.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted focus:bg-muted",
+                                    "group/dropdown-item flex flex-col gap-0.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-transparent focus:bg-transparent",
                                     isChildActive ? "text-primary font-medium" : "text-foreground"
                                   )}
                                 >

@@ -1,10 +1,9 @@
-import { Briefcase, Mail } from "lucide-react";
+import { Briefcase, FileText, Mail } from "lucide-react";
 import type { projectSection, NavItem, skillsSection } from "../interfaces";
 
 export const aboutContent = [
-  `I'm a full-stack developer with a strong focus on backend engineering and scalable systems. I enjoy turning complex problems into reliable software that's efficient, maintainable, and intuitive to use.`,
-  `I care about understanding how systems work beneath the surface, designing clean abstractions, and making thoughtful engineering decisions. For me, good software isn't just about getting things working; it's about building them well.`,
-  `I'm interested in the deeper principles behind reliable software, from computer science fundamentals to system design. I apply what I learn by building applications that are robust, maintainable, and useful.`,
+  `I'm a backend engineer who likes the part of software users never see: the APIs, data models and queues that make a product feel fast and dependable.`,
+  `I've shipped two production products as an intern at Amitaujas, won HackITM by building an AI resume-matching system, and recently built Lucy, which turns YouTube videos into notes synced to GitHub. I'm now looking for a backend or AI-focused role where I can design distributed systems, reliable APIs, and AI-powered workflows at scale. If that sounds like your team, get in touch.`,
 ];
 
 export const navLinks: NavItem[] = [
@@ -20,19 +19,14 @@ export const navLinks: NavItem[] = [
         description: "Internships & industry work",
       },
       {
-        href: "/#achievements",
-        label: "Achievements",
-        description: "Competitions, hackathons & awards",
-      },
-      {
-        href: "/#certifications",
-        label: "Certifications & Learning",
-        description: "Certifications & Learning",
-      },
-      {
         href: "/#projects",
         label: "Projects",
         description: "Featured builds & open-source work",
+      },
+      {
+        href: "/#achievements",
+        label: "Achievements",
+        description: "Competitions, hackathons & awards",
       },
       {
         href: "/#skills",
@@ -43,6 +37,11 @@ export const navLinks: NavItem[] = [
         href: "/#education",
         label: "Education",
         description: "Academic degree & coursework",
+      },
+      {
+        href: "/#certifications",
+        label: "Certifications & Learning",
+        description: "Certifications & Learning",
       },
     ],
   },
@@ -70,7 +69,7 @@ export const educationContent = {
   description: `My educational background.`,
   history: [
     {
-      school: "ITM(sls) Baroda University",
+      school: "ITM (SLS) Baroda University",
       degree: "Bachelor of Computer Science Engineering",
       period: "2022 - 2026",
       description:
@@ -87,7 +86,7 @@ export const educationContent = {
 export const achievementsContent = {
   hackathons: [
     {
-      title: "WINNER",
+      title: "Winner",
       event: "HackITM Company Edition Hackathon",
       year: "2025",
       description:
@@ -95,7 +94,7 @@ export const achievementsContent = {
       certificateUrl: "#",
     },
     {
-      title: "WINNER",
+      title: "Winner",
       event: "Cryptors",
       year: "2025",
       description:
@@ -134,7 +133,7 @@ export const achievementsContent = {
       year: "2026",
       description:
         "Currently practicing data structures, algorithms, and aptitude problems to strengthen analytical thinking and problem-solving.",
-      certificateUrl: "#",
+      certificateUrl: "/certificateTUF.pdf",
     },
   ],
 };
@@ -217,16 +216,24 @@ export const experienceContent = {
     {
       role: "Software Engineering Intern",
       company: "Amitaujas LLP",
-      duration: "Aug 2025 – Nov 2025",
+      duration: "Aug 2026 – Nov 2026",
       summary:
-        "Owned end-to-end development of 2 production projects — Hire Comfort and TinyAdds — across a 3-month internship, from database architecture and API design to testing and delivery.",
+        "Owned end-to-end development of 2 production projects Hire Comfort and TinyAdds, across a 3-month internship, from database architecture and API design to testing and delivery.",
       highlights: [
-        "Hire Comfort: Architected scalable REST APIs and normalized database schemas focused on long-term maintainability; led sprint task planning and code reviews across the delivery cycle.",
-        "TinyAdds: Built a local advertising platform enabling verified, trusted vendors and the public to publish and manage listings.",
-        "TinyAdds: Engineered backend workflows for vendor verification, authentication, role-based access control (RBAC), and ad lifecycle management.",
-        "Wrote unit and integration tests with Jest for critical backend flows, improving release confidence and catching regressions early.",
+        "Hire Comfort: Architected scalable REST APIs and normalized database schemas across core endpoints; led sprint task planning and code reviews.",
+        "TinyAdds: Built a local advertising platform end-to-end with vendor verification, authentication, RBAC, and ad lifecycle workflows.",
+        "Testing & Quality: Wrote Jest unit and integration tests covering critical backend flows and endpoints to catch regressions before release.",
       ],
-      tags: ["Node.js", "Next.js", "Express.js", "MongoDB", "REST APIs", "RBAC", "Jest", "Database Design"],
+      tags: [
+        "Node.js",
+        "Next.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "RBAC",
+        "Jest",
+        "Database Design",
+      ],
     },
   ],
 };
@@ -251,28 +258,43 @@ export const skillContent: skillsSection = {
   description: "The technologies and tools I use to build reliable, scalable applications.",
   skills_items: [
     {
+      category: "Languages",
+      subtitle: "Core programming languages",
+      icon: "code",
+      skills: ["JavaScript", "TypeScript", "C++"],
+    },
+    {
       category: "Backend",
       subtitle: "APIs, services & architecture",
       icon: "server",
-      skills: ["Node.js", "Express.js", "TypeScript"],
-    },
-    {
-      category: "Databases",
-      subtitle: "Storage & data modeling",
-      icon: "database",
-      skills: ["PostgreSQL", "MongoDB", "Redis"],
+      skills: ["Node.js", "Express.js", "REST APIs", "GraphQL", "Websockets"],
     },
     {
       category: "Frontend",
       subtitle: "Interfaces & user experience",
       icon: "layers",
-      skills: ["React", "Next.js", "Tailwind CSS"],
+      skills: [
+        "React.js",
+        "Next.js",
+        "Redux Toolkit",
+        "Zustand",
+        "TailwindCSS",
+        "ShadCN",
+        "HTML5",
+        "CSS3",
+      ],
     },
     {
-      category: "Tools & DevOps",
-      subtitle: "Development & deployment",
+      category: "Databases",
+      subtitle: "Storage & data modeling",
+      icon: "database",
+      skills: ["PostgreSQL", "MongoDB", "Redis", "Prisma"],
+    },
+    {
+      category: "DevOps & Tools",
+      subtitle: "Development, testing & deployment",
       icon: "terminal",
-      skills: ["Git", "Docker", "GitHub"],
+      skills: ["AWS", "Git", "GitHub", "Docker", "BullMQ", "CI/CD", "Jest"],
     },
   ],
 };

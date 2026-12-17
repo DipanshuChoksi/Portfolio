@@ -101,7 +101,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
 
                 {/* 4. Inspection Links */}
                 <div className="flex items-center gap-4 text-xs font-medium">
-                  {featured.links.live && featured.links.live !== "/#" ? (
+                  {featured.links.live && featured.links.live !== "#" && featured.links.live !== "/#" && (
                     <a
                       href={featured.links.live}
                       target="_blank"
@@ -110,16 +110,8 @@ export default function Projects({ projectsContent }: { projectsContent: project
                     >
                       Live Demo
                     </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => toast.info("Live demo will soon be available for this project.")}
-                      className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
-                    >
-                      Live Demo
-                    </button>
                   )}
-                  {featured.links.github ? (
+                  {featured.links.github && featured.links.github !== "#" && featured.links.github !== "/#" && (
                     <a
                       href={featured.links.github}
                       target="_blank"
@@ -128,14 +120,6 @@ export default function Projects({ projectsContent }: { projectsContent: project
                     >
                       Source Code
                     </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => toast.info("Source code is private or not available for this project.")}
-                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
-                    >
-                      Source Code
-                    </button>
                   )}
                 </div>
               </div>
@@ -204,7 +188,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
 
                   {/* 4. Can I inspect it? Independent clickable links */}
                   <div className="flex items-center gap-3 text-xs font-medium">
-                    {proj.links.live && proj.links.live !== "/#" ? (
+                    {proj.links.live && proj.links.live !== "#" && proj.links.live !== "/#" && (
                       <a
                         href={proj.links.live}
                         target="_blank"
@@ -213,16 +197,8 @@ export default function Projects({ projectsContent }: { projectsContent: project
                       >
                         Explore project
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => toast.info("Live demo is not available for this project yet.")}
-                        className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
-                      >
-                        Explore project
-                      </button>
                     )}
-                    {proj.links.github ? (
+                    {proj.links.github && proj.links.github !== "#" && proj.links.github !== "/#" && (
                       <a
                         href={proj.links.github}
                         target="_blank"
@@ -231,14 +207,6 @@ export default function Projects({ projectsContent }: { projectsContent: project
                       >
                         Source
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => toast.info("Source code is private or not available for this project.")}
-                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
-                      >
-                        Source
-                      </button>
                     )}
                   </div>
                 </div>
