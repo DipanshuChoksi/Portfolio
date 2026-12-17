@@ -102,21 +102,11 @@ export function MobileNav({ isOpen, onOpenChange, navLinks }: MobileNavProps) {
                         }`}
                       onClick={() => setActiveSection(item.label.toLowerCase())}
                     >
-                      {item.label}
+                      <span className="nav-link-underline w-fit">{item.label}</span>
                     </Link>
                   </SheetClose>
                 );
               })}
-
-              <SheetClose asChild>
-                <a
-                  href="/Resume_Dipanshu_Choksi.pdf"
-                  download="Resume_Dipanshu_Choksi.pdf"
-                  className="flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-foreground hover:bg-secondary/80 transition-colors"
-                >
-                  <span>Find My Resume</span>
-                </a>
-              </SheetClose>
             </nav>
 
             <div className="flex flex-col space-y-1 pt-6 mt-6 border-t border-border/50">

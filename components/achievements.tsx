@@ -45,7 +45,7 @@ export default function Achievements({
                     {/* <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
                       FEATURED
                     </span> */}
-                    <span className="text-xs font-semibold text-foreground tracking-wide">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
                       {featured.badge}
                     </span>
                   </div>
@@ -63,17 +63,19 @@ export default function Achievements({
                 </p>
               </div>
 
-              {featured.certificateUrl && (
-                <div className="mt-auto pt-1">
+              {featured.certificateUrl ? (
+                <div className="mt-auto pt-3 border-t border-[#242424]/60">
                   <a
                     href={featured.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/85 hover:text-foreground transition-colors nav-link-underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors nav-link-underline"
                   >
-                    Certificate
+                    View Certificate
                   </a>
                 </div>
+              ) : (
+                <div className="mt-auto" />
               )}
             </div>
           )}
@@ -86,8 +88,8 @@ export default function Achievements({
                 className="rounded-xl border border-[#242424] bg-card/40 backdrop-blur-md p-4 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-muted-foreground uppercase tracking-wider font-semibold text-[10px]">
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
                       {item.badge}
                     </span>
                     <span className="text-xs text-muted-foreground tabular-nums">
@@ -105,14 +107,14 @@ export default function Achievements({
                 </div>
 
                 {item.certificateUrl ? (
-                  <div className="mt-auto pt-2 border-t border-[#242424]/60">
+                  <div className="mt-auto pt-3 border-t border-[#242424]/60">
                     <a
                       href={item.certificateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors nav-link-underline"
                     >
-                      Certificate
+                      View Certificate
                     </a>
                   </div>
                 ) : (

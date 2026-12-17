@@ -44,7 +44,7 @@ export default function Skills({ skillsContent }: { skillsContent: skillsSection
               <div>
                 {/* Category Header with Icon & Title */}
                 <div className="flex items-center gap-2.5 mb-1.5">
-                  {getCategoryIcon(item.icon)}
+                  {/* {getCategoryIcon(item.icon)} */}
                   <h3 className="text-lg font-bold text-foreground tracking-tight">
                     {item.category}
                   </h3>
