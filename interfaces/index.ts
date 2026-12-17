@@ -45,8 +45,16 @@ export interface heroSection {
 }
 
 export interface skillsSection {
+  title?: string;
+  tagline?: string;
   description: string;
-  skills_items: { category: string; skills: string[] }[];
+  skills_items: {
+    category: string;
+    subtitle?: string;
+    icon?: string;
+    skills: string[];
+  }[];
+  principles?: string[];
 }
 
 export type aboutSection = string[];
@@ -70,7 +78,7 @@ export interface achievementsSection {
 
 export interface NavItem {
   label: string;
-  href?: string;
+  href: string;
   description?: string;
   children?: {
     label: string;

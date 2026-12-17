@@ -1,5 +1,5 @@
 import { Briefcase, Mail } from "lucide-react";
-import type { projectSection, NavItem } from "../interfaces";
+import type { projectSection, NavItem, skillsSection } from "../interfaces";
 
 export const aboutContent = [
   `I'm a full-stack developer with a strong focus on backend engineering and scalable systems. I enjoy turning complex problems into reliable software that's efficient, maintainable, and intuitive to use.`,
@@ -12,6 +12,7 @@ export const navLinks: NavItem[] = [
   { href: "/#about", label: "About" },
   {
     label: "Highlights",
+    href: "/#highlights",
     children: [
       {
         href: "/#achievements",
@@ -221,37 +222,33 @@ export const heroContent = {
   ],
 };
 
-export const skillContent = {
-  description:
-    "I have experience with a diverse set of technologies and tools that I leverage to build robust, scalable applications.",
+export const skillContent: skillsSection = {
+  title: "Skills & Technologies",
+  description: "The technologies and tools I use to build reliable, scalable applications.",
   skills_items: [
     {
-      category: "Languages",
-      skills: ["JavaScript", "TypeScript", "C++", "GoLang", "Python"],
-    },
-    {
-      category: "Frontend",
-      skills: ["React.js", "Next.js", "Tailwind CSS", "ShadCN"],
-    },
-    {
       category: "Backend",
-      skills: ["Node.js", "Express.js"],
+      subtitle: "APIs, services & architecture",
+      icon: "server",
+      skills: ["Node.js", "Express.js", "TypeScript"],
     },
     {
-      category: "Database",
+      category: "Databases",
+      subtitle: "Storage & data modeling",
+      icon: "database",
       skills: ["PostgreSQL", "MongoDB", "Redis"],
     },
     {
-      category: "Communication",
-      skills: ["GraphQL", "RabbitMQ", "Socket.io"],
+      category: "Frontend",
+      subtitle: "Interfaces & user experience",
+      icon: "layers",
+      skills: ["React", "Next.js", "Tailwind CSS"],
     },
     {
-      category: "DevOps",
-      skills: ["Docker", "Kubernetes"],
-    },
-    {
-      category: "Tools & Platforms",
-      skills: ["Git", "GitHub", "VS Code"],
+      category: "Tools & DevOps",
+      subtitle: "Development & deployment",
+      icon: "terminal",
+      skills: ["Git", "Docker", "GitHub"],
     },
   ],
 };
