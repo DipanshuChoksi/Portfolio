@@ -73,17 +73,17 @@ export default function Footer() {
                     className="nav-link-underline group inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <span>{social.name}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                    {/* <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" /> */}
                   </a>
                 </li>
               ))}
               <li>
                 <a
                   href="mailto:dipanshuchoksi@gmail.com"
-                  className="group inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
+                  className="nav-link-underline group inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <span>Email</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                  {/* <ArrowUpRight className="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" /> */}
                 </a>
               </li>
             </ul>

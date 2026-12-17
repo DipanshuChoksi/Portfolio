@@ -68,9 +68,9 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
               ))}
             </div>
 
-            <p className="mt-5 text-xs sm:text-sm text-muted-foreground/80 tracking-wide">
-              Winner, HackITM · 1st, Cryptors · 2 × runner-up
-            </p>
+            {/* <p className="mt-5 text-xs sm:text-sm text-muted-foreground/80 tracking-wide">
+              Winner HackITM Hackathon
+            </p> */}
           </div>
         </div>
       </div>

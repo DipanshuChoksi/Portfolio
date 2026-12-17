@@ -15,6 +15,11 @@ export const navLinks: NavItem[] = [
     href: "/#highlights",
     children: [
       {
+        href: "/#experience",
+        label: "Experience",
+        description: "Internships & industry work",
+      },
+      {
         href: "/#achievements",
         label: "Achievements",
         description: "Competitions, hackathons & awards",
@@ -201,6 +206,27 @@ export const projectContent: projectSection = {
     //   },
     //   status: "Active",
     // },
+  ],
+};
+
+export const experienceContent = {
+  title: "Experience",
+  description: "Industry experience building production backend systems and end-to-end products.",
+  items: [
+    {
+      role: "Software Engineering Intern",
+      company: "Amitaujas LLP",
+      duration: "Aug 2025 – Nov 2025",
+      summary:
+        "Owned end-to-end development of 2 production projects — Hire Comfort and TinyAdds — across a 3-month internship, from database architecture and API design to testing and delivery.",
+      highlights: [
+        "Hire Comfort: Architected scalable REST APIs and normalized database schemas focused on long-term maintainability; led sprint task planning and code reviews across the delivery cycle.",
+        "TinyAdds: Built a local advertising platform enabling verified, trusted vendors and the public to publish and manage listings.",
+        "TinyAdds: Engineered backend workflows for vendor verification, authentication, role-based access control (RBAC), and ad lifecycle management.",
+        "Wrote unit and integration tests with Jest for critical backend flows, improving release confidence and catching regressions early.",
+      ],
+      tags: ["Node.js", "Next.js", "Express.js", "MongoDB", "REST APIs", "RBAC", "Jest", "Database Design"],
+    },
   ],
 };
 
