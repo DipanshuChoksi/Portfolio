@@ -83,34 +83,35 @@ export const achievementsContent = {
   hackathons: [
     {
       title: "WINNER",
-      event: "HackITM Company Edition Hackathon 2025",
+      event: "HackITM Company Edition Hackathon",
       year: "2025",
       description:
         "Led a team to build One Candidate, One Profile, an AI-powered system that matches candidates to job descriptions through resume parsing and semantic analysis.",
+      certificateUrl: "#",
     },
     {
-      title: "1ST PLACE",
-      event: "Cryptors 2025",
+      title: "WINNER",
+      event: "Cryptors",
       year: "2025",
       description:
         "Secured first place among 100+ competitors in timed algorithmic problem-solving and cryptographic puzzles.",
-      certificateUrl: "#",
+      certificateUrl: "/Cryptors.jpeg",
     },
     {
-      title: "2ND PLACE",
-      event: "CodeClash 2025",
+      title: "Runner-Up",
+      event: "CodeClash",
       year: "2025",
       description:
         "Finished second in a university-wide competitive programming contest centered on data structures and algorithms.",
-      certificateUrl: "#",
+      certificateUrl: "/CodeClash.jpeg",
     },
     {
-      title: "2ND PLACE",
-      event: "Illuminati Hackathon 2025",
+      title: "Runner-Up",
+      event: "Illuminati Hackathon",
       year: "2025",
       description:
         "Co-built 'LabSeva', a healthcare platform streamlining sample collection workflows with automated notification pipelines.",
-      certificateUrl: "#",
+      certificateUrl: "/Hackathon.jpeg",
     },
   ],
   certifications: [
@@ -120,7 +121,7 @@ export const achievementsContent = {
       year: "2024",
       description:
         "Learned to build resilient, well-tested Node.js backends and developed a web app connecting developers based on shared interests.",
-      certificateUrl: "#",
+      certificateUrl: "/NamasteNodeJS.png",
     },
     {
       title: "Data Structures & Algorithms",

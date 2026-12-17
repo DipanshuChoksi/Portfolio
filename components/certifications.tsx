@@ -55,7 +55,7 @@ export default function Certifications({
                     href={item.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors nav-link-underline"
                   >
                     View Credential <ExternalLink size={11} className="opacity-70" />
                   </a>

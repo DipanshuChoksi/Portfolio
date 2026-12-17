@@ -63,7 +63,7 @@ export default function Skills({ skillsContent }: { skillsContent: skillsSection
                 {item.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="inline-flex items-center rounded-full border border-border/40 bg-muted/70 px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground cursor-default"
+                    className="inline-flex items-center rounded-full border border-border/40 bg-muted/70 px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-foreground/60 cursor-default"
                   >
                     {skill}
                   </span>

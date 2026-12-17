@@ -42,9 +42,9 @@ export default function Achievements({
               <div>
                 <div className="flex items-center justify-between gap-4 mb-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
+                    {/* <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
                       FEATURED
-                    </span>
+                    </span> */}
                     <span className="text-xs font-semibold text-foreground tracking-wide">
                       {featured.badge}
                     </span>
@@ -69,9 +69,9 @@ export default function Achievements({
                     href={featured.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/85 hover:text-foreground transition-colors group-hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/85 hover:text-foreground transition-colors nav-link-underline"
                   >
-                    View certificate <ExternalLink size={11} className="opacity-70" />
+                    Certificate
                   </a>
                 </div>
               )}
@@ -110,9 +110,9 @@ export default function Achievements({
                       href={item.certificateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors nav-link-underline"
                     >
-                      Certificate <ExternalLink size={11} className="opacity-70" />
+                      Certificate
                     </a>
                   </div>
                 ) : (

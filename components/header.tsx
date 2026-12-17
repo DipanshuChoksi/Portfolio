@@ -98,14 +98,21 @@ export default function Header() {
                                     />
                                   }
                                   className={cn(
-                                    "flex flex-col gap-0.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted focus:bg-muted",
+                                    "group/dropdown-item flex flex-col gap-0.5 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted focus:bg-muted",
                                     isChildActive ? "text-primary font-medium" : "text-foreground"
                                   )}
                                 >
-                                  <span className="font-medium text-sm">{child.label}</span>
-                                  {child.description && (
+                                  <span
+                                    className={cn(
+                                      "nav-link-underline w-fit font-medium text-sm",
+                                      isChildActive && "active"
+                                    )}
+                                  >
+                                    {child.label}
+                                  </span>
+                                  {/* {child.description && (
                                     <span className="text-xs text-muted-foreground">{child.description}</span>
-                                  )}
+                                  )} */}
                                 </NavigationMenuLink>
                               </li>
                             );

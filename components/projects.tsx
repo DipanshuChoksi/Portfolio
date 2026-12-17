@@ -68,9 +68,9 @@ export default function Projects({ projectsContent }: { projectsContent: project
                 <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                   {featured.title}
                 </h3>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
+                {/* <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
                   Featured
-                </span>
+                </span> */}
               </div>
 
               {/* Description (What it does) */}
@@ -92,7 +92,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                   {featured.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 text-[11px] rounded-full bg-muted/70 text-muted-foreground border border-border/40 font-medium"
+                      className="px-2.5 py-0.5 text-[11px] rounded-full bg-muted/70 text-foreground border border-border/40 font-medium transition-colors hover:border-foreground/60 cursor-default"
                     >
                       {tag}
                     </span>
@@ -106,7 +106,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                       href={featured.links.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors duration-200 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors duration-200 nav-link-underline"
                     >
                       Live Demo
                     </a>
@@ -114,7 +114,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                     <button
                       type="button"
                       onClick={() => toast.info("Live demo will soon be available for this project.")}
-                      className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
                     >
                       Live Demo
                     </button>
@@ -124,7 +124,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                       href={featured.links.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-200 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-200 nav-link-underline"
                     >
                       Source Code
                     </a>
@@ -132,7 +132,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                     <button
                       type="button"
                       onClick={() => toast.info("Source code is private or not available for this project.")}
-                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
                     >
                       Source Code
                     </button>
@@ -209,7 +209,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                         href={proj.links.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground transition-colors duration-200 hover:underline"
+                        className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground transition-colors duration-200 nav-link-underline"
                       >
                         Explore project
                       </a>
@@ -217,7 +217,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                       <button
                         type="button"
                         onClick={() => toast.info("Live demo is not available for this project yet.")}
-                        className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
                       >
                         Explore project
                       </button>
@@ -227,7 +227,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                         href={proj.links.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200 hover:underline"
+                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200 nav-link-underline"
                       >
                         Source
                       </a>
@@ -235,7 +235,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
                       <button
                         type="button"
                         onClick={() => toast.info("Source code is private or not available for this project.")}
-                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200 hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-200 nav-link-underline cursor-pointer"
                       >
                         Source
                       </button>
