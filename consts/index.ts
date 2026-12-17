@@ -171,6 +171,7 @@ export const projectContent: projectSection = {
       tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis", "AI"],
       links: {
         github: "https://github.com/DipanshuChoksi/Lucy",
+        live: "",
       },
       status: "Active",
     },
