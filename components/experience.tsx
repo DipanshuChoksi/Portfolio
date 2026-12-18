@@ -21,7 +21,7 @@ export default function Experience({
   return (
     <section
       id="experience"
-      className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}

@@ -9,7 +9,7 @@ export default function Certifications({
   return (
     <section
       id="certifications"
-      className="relative min-h-svh md:h-screen flex flex-col justify-start md:justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-20 md:py-0"
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}

@@ -20,7 +20,7 @@ export default function Skills({ skillsContent }: { skillsContent: skillsSection
   return (
     <section
       id="skills"
-      className="relative min-h-screen py-20 flex flex-col justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8"
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}

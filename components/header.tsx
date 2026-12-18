@@ -138,7 +138,7 @@ export default function Header() {
                         />
                       }
                       className={cn(
-                        "group/nav-link inline-flex items-center justify-center px-4 py-2 text-sm font-semibold transition-colors bg-transparent",
+                        "group/nav-link inline-flex items-center justify-center px-4 py-2 text-sm font-semibold transition-colors bg-transparent hover:bg-transparent focus:bg-transparent",
                         isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                       )}
                     >

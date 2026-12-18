@@ -24,8 +24,8 @@ export default function useIntersectionObserver() {
         });
       },
       {
-        threshold: 0.3,
-        rootMargin: "-80px 0px -20% 0px",
+        threshold: 0.15,
+        rootMargin: "-80px 0px -15% 0px",
       }
     );
 

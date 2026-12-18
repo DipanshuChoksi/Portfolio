@@ -11,6 +11,7 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://dipanshuchoksi.dev"),
   title: "Dipanshu Choksi | Backend & AI Software Engineer",
   authors: [
     {

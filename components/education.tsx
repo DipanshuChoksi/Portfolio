@@ -4,7 +4,7 @@ export default function Education({ educationContent }: { educationContent: educ
   return (
     <section
       id="education"
-      className="relative min-h-svh md:h-screen flex flex-col justify-start md:justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-20 md:py-0"
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}
@@ -18,27 +18,25 @@ export default function Education({ educationContent }: { educationContent: educ
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {educationContent.history.map((education, index) => (
             <div
               key={index}
-              className="rounded-xl border border-[#242424] bg-card/50 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
+              className="rounded-xl border border-[#242424] bg-card/50 backdrop-blur-md p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
             >
               {/* Animated decorative accent line that appears on hover */}
               <div className="absolute top-0 left-0 w-1.5 h-full bg-linear-to-b from-primary to-accent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
 
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-2">
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-foreground mb-1">{education.degree}</h3>
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                <div className="space-y-1.5">
+                  <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug">{education.degree}</h3>
                   <p className="text-xs sm:text-sm font-medium text-muted-foreground">
                     {education.school}
                   </p>
                 </div>
-                <div className="inline-flex items-center">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2.5 py-1 rounded-sm border border-[#242424] whitespace-nowrap">
-                    {education.period}
-                  </span>
-                </div>
+                <span className="text-xs text-muted-foreground tabular-nums whitespace-nowrap">
+                  {education.period}
+                </span>
               </div>
 
               {/* {education.description && (
