@@ -62,7 +62,7 @@ export default function Header() {
                     <NavigationMenuItem key={item.label || idx} className="bg-transparent">
                       <NavigationMenuTrigger
                         className={cn(
-                          "group/nav-link cursor-pointer bg-transparent hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent px-4 py-2 text-sm font-semibold transition-colors shadow-none",
+                          "group/nav-link cursor-pointer bg-transparent! hover:bg-transparent! focus:bg-transparent! data-popup-open:bg-transparent! data-open:bg-transparent! px-4 py-2 text-sm font-semibold transition-colors shadow-none",
                           isDropdownActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                         )}
                       >

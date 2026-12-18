@@ -45,6 +45,7 @@ export const navLinks: NavItem[] = [
       },
     ],
   },
+  { href: "/connect", label: "Connect" },
 ];
 
 export const socialsArr = [
@@ -247,7 +248,7 @@ export const heroContent = {
     { name: "View My Work", url: "#projects", icon: Briefcase },
     {
       name: "Get in Touch",
-      url: "mailto:dipanshuchoksi@gmail.com",
+      url: "/connect",
       icon: Mail,
     },
   ],
