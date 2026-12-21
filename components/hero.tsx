@@ -16,11 +16,11 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
         <div className="flex flex-col md:grid md:grid-cols-2 gap-3 sm:gap-8 md:gap-16 items-center justify-center">
           {/* Avatar */}
           <div className="flex items-center justify-center md:justify-end order-first md:order-last animate-in slide-in-from-top-6 md:slide-in-from-right-8 fade-in duration-1000 delay-150 fill-mode-both">
-            <div className="relative flex items-center justify-center h-37 w-37 sm:h-52 sm:w-52 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full bg-linear-to-br from-primary/5 to-accent/5 p-1.5 sm:p-2.5 md:p-3.5 shadow-sm md:shadow-md shadow-primary/3">
+            <div className="relative flex items-center justify-center h-37 w-37 sm:h-52 sm:w-52 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-3xl border border-border bg-secondary p-1.5 shadow-lg shadow-primary/10 sm:p-2.5 md:p-3.5">
               <Image
                 src={heroContent.image_path}
                 alt="Portrait of Dipanshu Choksi"
-                className="object-cover object-center h-full w-full rounded-full border border-border/40 sm:border-2"
+                className="h-full w-full rounded-2xl border border-border/60 object-cover object-center"
                 height={400}
                 width={400}
                 priority
@@ -30,10 +30,10 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
 
           {/* Hero Text & Actions */}
           <div className="flex flex-col justify-center items-center md:items-start text-center md:text-left animate-in slide-in-from-bottom-6 fade-in duration-1000">
-            <h1 className="text-[2.25rem] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            <h1 className="font-serif text-[2.5rem] font-medium leading-[1.05] tracking-tight text-pretty sm:text-5xl md:text-6xl lg:text-7xl">
               {heroContent.name}
             </h1>
-            <p className="mt-2 mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-linear-to-r from-primary/80 to-primary/60 min-h-7 sm:min-h-9">
+            <p className="mt-3 mb-3 min-h-7 border-l-2 border-primary pl-3 text-lg font-semibold text-primary sm:mb-4 sm:min-h-9 sm:text-xl md:text-2xl">
               <TypewriterRole role={heroContent.role} />
             </p>
             <p className="mb-6 sm:mb-7 max-w-md text-[16px] sm:text-[17px] text-muted-foreground leading-[1.6]">
@@ -73,9 +73,7 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
           aria-label="Scroll down"
           className="group inline-flex items-center text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-neutral-400 hover:text-foreground transition-all duration-300 animate-bounce focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-3 py-1.5"
         >
-          <span className="group-hover:text-primary transition-colors">
-            Scroll down
-          </span>
+          <span className="group-hover:text-primary transition-colors">Scroll down</span>
         </Link>
       </div>
     </section>

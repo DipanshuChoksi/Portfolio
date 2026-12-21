@@ -1,14 +1,14 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Lora } from "next/font/google";
 import "../styles/globals.css";
 
 import { ThemeProvider } from "@/components/theme-provider";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
 
 export const metadata: Metadata = {
   title: "Dipanshu Choksi | Backend & AI Software Engineer",
@@ -41,14 +41,17 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${lora.variable} bg-background`}
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased relative">
         <ThemeProvider attribute={"class"} defaultTheme="system" enableSystem>
           {children}
@@ -56,8 +59,7 @@ export default function RootLayout({
             position="bottom-right"
             toastOptions={{
               classNames: {
-                toast:
-                  "bg-card text-foreground border border-border shadow-xl backdrop-blur-md",
+                toast: "bg-card text-foreground border border-border shadow-xl backdrop-blur-md",
                 description: "text-muted-foreground",
               },
             }}
