@@ -4,7 +4,7 @@ export default function Education({ educationContent }: { educationContent: educ
   return (
     <section
       id="education"
-      className="relative min-h-svh md:h-screen flex flex-col justify-start md:justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-20 md:py-0"
+      className="relative min-h-svh md:h-screen flex flex-col justify-start md:justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-0"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}
@@ -18,7 +18,7 @@ export default function Education({ educationContent }: { educationContent: educ
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4 sm:gap-5">
           {educationContent.history.map((education, index) => (
             <div
               key={index}

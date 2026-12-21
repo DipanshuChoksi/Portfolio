@@ -47,10 +47,10 @@ export default function About({ aboutContent }: { aboutContent: aboutSection }) 
   return (
     <section
       id="about"
-      className="relative min-h-svh md:h-screen flex flex-col justify-start items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 pt-24 md:pt-40"
+      className="relative min-h-svh md:h-screen flex flex-col justify-start items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl w-full">
-        <div className="mb-10 animate-in slide-in-from-bottom-8 fade-in duration-1000">
+        <div className="mb-6 sm:mb-8 animate-in slide-in-from-bottom-8 fade-in duration-1000">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-3xl lg:text-3xl mb-4 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
             About Me
           </h2>

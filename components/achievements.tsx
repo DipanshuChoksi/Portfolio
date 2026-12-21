@@ -20,11 +20,11 @@ export default function Achievements({
   return (
     <section
       id="achievements"
-      className="relative min-h-svh md:h-screen flex flex-col justify-start md:justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-20 md:py-0"
+      className="relative min-h-svh md:h-screen flex flex-col justify-start md:justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-0"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}
-        <div className="mb-5 sm:mb-6 animate-in slide-in-from-bottom-8 fade-in duration-1000">
+        <div className="mb-6 sm:mb-8 animate-in slide-in-from-bottom-8 fade-in duration-1000">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
             Achievements
           </h2>
@@ -35,7 +35,7 @@ export default function Achievements({
         </div>
 
         {/* Bento Grid */}
-        <div className="space-y-3">
+        <div className="flex flex-col gap-4 sm:gap-5">
           {/* Featured Card */}
           {featured && (
             <div className="rounded-xl border border-[#242424] bg-card/60 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between relative overflow-hidden group">
@@ -81,11 +81,11 @@ export default function Achievements({
           )}
 
           {/* Secondary Cards Grid (3 Columns on Desktop to fit on one screen) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
             {remaining.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-[#242424] bg-card/40 backdrop-blur-md p-4 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
+                className="rounded-xl border border-[#242424] bg-card/40 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2.5">

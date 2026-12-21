@@ -12,7 +12,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
   return (
     <section
       id="projects"
-      className="relative min-h-screen flex flex-col justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-20"
+      className="relative min-h-screen flex flex-col justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}
@@ -37,10 +37,10 @@ export default function Projects({ projectsContent }: { projectsContent: project
         </div>
 
         {/* Bento Grid Layout */}
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4 sm:gap-5">
           {/* Featured Project Card */}
           {featured && (
-            <div className="rounded-2xl border border-[#242424] bg-card/50 backdrop-blur-md p-4 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col relative overflow-hidden group">
+            <div className="rounded-xl border border-[#242424] bg-card/50 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col relative overflow-hidden group">
               {/* Visual Preview */}
               <div className="relative w-[calc(100%+2rem)] -mx-4 -mt-4 sm:w-full sm:mx-0 sm:mt-0 aspect-21/9 max-h-75 rounded-t-2xl sm:rounded-xl overflow-hidden bg-muted/40 border-b sm:border border-[#242424]/60 mb-4 flex items-center justify-center">
                 {featured.image && featured.image !== "/placeholder.svg" ? (
@@ -131,7 +131,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
             {secondary.map((proj, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-[#242424] bg-card/40 backdrop-blur-md p-4 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between group"
+                className="rounded-xl border border-[#242424] bg-card/40 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between group"
               >
                 <div>
                   {/* Compact Preview Window (16:9 aspect ratio) */}

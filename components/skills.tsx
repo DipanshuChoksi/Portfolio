@@ -20,7 +20,7 @@ export default function Skills({ skillsContent }: { skillsContent: skillsSection
   return (
     <section
       id="skills"
-      className="relative min-h-screen py-20 flex flex-col justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8"
+      className="relative min-h-screen py-16 sm:py-24 flex flex-col justify-center items-center bg-background/50 snap-start px-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-6xl w-full">
         {/* Section Header */}
@@ -39,7 +39,7 @@ export default function Skills({ skillsContent }: { skillsContent: skillsSection
           {skillsContent.skills_items.map((item) => (
             <div
               key={item.category}
-              className="rounded-2xl border border-[#242424] bg-card/40 backdrop-blur-md p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
+              className="rounded-xl border border-[#242424] bg-card/40 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
             >
               <div>
                 {/* Category Header with Icon & Title */}

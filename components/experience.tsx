@@ -36,7 +36,7 @@ export default function Experience({
         </div>
 
         {/* Experience Cards */}
-        <div className="space-y-4">
+        <div className="flex flex-col gap-4 sm:gap-5">
           {experienceContent.items.map((item) => (
             <div
               key={`${item.company}-${item.duration}`}
