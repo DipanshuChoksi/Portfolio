@@ -1,5 +1,7 @@
 import { Briefcase, FileText, Mail } from "lucide-react";
-import type { projectSection, NavItem, skillsSection } from "../interfaces";
+import type { projectSection } from "@/components/sections/projects";
+import type { skillsSection } from "@/components/sections/skills";
+import type { NavItem } from "@/components/layout/mobile-nav";
 
 export const aboutContent = [
   `I'm a backend engineer who likes the part of software users never see: the APIs, data models and queues that make a product feel fast and dependable.`,
@@ -50,17 +52,17 @@ export const navLinks: NavItem[] = [
 export const socialsArr = [
   {
     name: "Twitter(X)",
-    path: "/icon.twitter.svg",
+    path: "/icons/icon.twitter.svg",
     url: "https://x.com/dipanshuchoksi",
   },
   {
     name: "LinkedIn",
-    path: "/icon.linkedin.svg",
+    path: "/icons/icon.linkedin.svg",
     url: "https://linkedin.com/in/dipanshu-choksi",
   },
   {
     name: "Github",
-    path: "/icon.github.svg",
+    path: "/icons/icon.github.svg",
     url: "https://github.com/dipanshuchoksi",
   },
 ];
@@ -99,7 +101,7 @@ export const achievementsContent = {
       year: "2025",
       description:
         "Secured first place among 100+ competitors in timed algorithmic problem-solving and cryptographic puzzles.",
-      certificateUrl: "/Cryptors.jpeg",
+      certificateUrl: "/certificates/Cryptors.jpeg",
     },
     {
       title: "Runner-Up",
@@ -107,7 +109,7 @@ export const achievementsContent = {
       year: "2025",
       description:
         "Finished second in a university-wide competitive programming contest centered on data structures and algorithms.",
-      certificateUrl: "/CodeClash.jpeg",
+      certificateUrl: "/certificates/CodeClash.jpeg",
     },
     {
       title: "Runner-Up",
@@ -115,7 +117,7 @@ export const achievementsContent = {
       year: "2025",
       description:
         "Co-built 'LabSeva', a healthcare platform streamlining sample collection workflows with automated notification pipelines.",
-      certificateUrl: "/Hackathon.jpeg",
+      certificateUrl: "/certificates/Hackathon.jpeg",
     },
   ],
   certifications: [
@@ -125,7 +127,7 @@ export const achievementsContent = {
       year: "2025",
       description:
         "Learned to build resilient, well-tested Node.js backends and developed a web app connecting developers based on shared interests.",
-      certificateUrl: "/NamasteNodeJS.png",
+      certificateUrl: "/certificates/NamasteNodeJS.png",
     },
     {
       title: "Data Structures & Algorithms",
@@ -133,7 +135,7 @@ export const achievementsContent = {
       year: "2026",
       description:
         "Completed data structures, algorithms, and aptitude coursework to strengthen analytical thinking and problem-solving.",
-      certificateUrl: "/certificateTUF.pdf",
+      certificateUrl: "/certificates/certificateTUF.pdf",
     },
   ],
 };
@@ -241,7 +243,7 @@ export const experienceContent = {
 export const heroContent = {
   name: "Dipanshu Choksi",
   role: "Software Engineer",
-  image_path: "/me.jpeg",
+  image_path: "/images/me.jpeg",
   description: "I build the backend systems behind AI products.",
   call_to_action: [
     { name: "View My Work", url: "#projects", icon: Briefcase },

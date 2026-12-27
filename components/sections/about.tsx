@@ -1,4 +1,4 @@
-import { aboutSection } from "@/interfaces";
+export type aboutSection = string[];
 
 const highlightPhrases = [
   "scalable applications",

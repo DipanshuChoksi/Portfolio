@@ -1,11 +1,11 @@
-import Hero from "@/components/hero";
-import About from "@/components/about";
-import Education from "@/components/education";
-import Experience from "@/components/experience";
-import Achievements from "@/components/achievements";
-import Certifications from "@/components/certifications";
-import Projects from "@/components/projects";
-import Skills from "@/components/skills";
+import Hero from "@/components/sections/hero";
+import About from "@/components/sections/about";
+import Education from "@/components/sections/education";
+import Experience from "@/components/sections/experience";
+import Achievements from "@/components/sections/achievements";
+import Certifications from "@/components/sections/certifications";
+import Projects from "@/components/sections/projects";
+import Skills from "@/components/sections/skills";
 import {
   aboutContent,
   achievementsContent,
@@ -16,7 +16,7 @@ import {
   skillContent,
 } from "@/consts";
 
-import { Reveal } from "@/components/reveal";
+import { Reveal } from "@/components/shared/reveal";
 
 export default function Home() {
   return (

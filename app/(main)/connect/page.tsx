@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { socialsArr } from "@/consts";
-import { Reveal } from "@/components/reveal";
+import { Reveal } from "@/components/shared/reveal";
 
 const EMAIL = "dipanshuchoksi@gmail.com";
 

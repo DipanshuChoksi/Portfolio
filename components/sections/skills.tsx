@@ -1,4 +1,15 @@
-import { skillsSection } from "@/interfaces";
+export interface skillsSection {
+  title?: string;
+  tagline?: string;
+  description: string;
+  skills_items: {
+    category: string;
+    subtitle?: string;
+    icon?: string;
+    skills: string[];
+  }[];
+  principles?: string[];
+}
 
 export default function Skills({ skillsContent }: { skillsContent: skillsSection }) {
   return (

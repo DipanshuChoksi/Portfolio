@@ -1,4 +1,12 @@
-import { educationSection } from "@/interfaces";
+export interface educationSection {
+  description: string;
+  history: {
+    school: string;
+    degree: string;
+    period: string;
+    description?: string;
+  }[];
+}
 
 export default function Education({ educationContent }: { educationContent: educationSection }) {
   return (

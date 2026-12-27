@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { MobileNav } from "@/components/mobile-nav";
+import { MobileNav } from "@/components/layout/mobile-nav";
 import { useState } from "react";
 import { navLinks } from "@/consts";
 import {
@@ -11,7 +11,7 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
   NavigationMenuContent,
-} from "./ui/navigation-menu";
+} from "@/components/ui/navigation-menu";
 import useIntersectionObserver from "@/hooks/useIntersectionOberver";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";

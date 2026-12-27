@@ -6,7 +6,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import useIntersectionObserver from "@/hooks/useIntersectionOberver";
 
-import { NavItem } from "@/interfaces";
+export interface NavItem {
+  label: string;
+  href: string;
+  description?: string;
+  children?: {
+    label: string;
+    href: string;
+    description?: string;
+  }[];
+}
 
 interface MobileNavProps {
   isOpen: boolean;

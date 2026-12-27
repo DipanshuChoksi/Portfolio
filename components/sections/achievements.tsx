@@ -1,4 +1,19 @@
-import { achievementsSection } from "@/interfaces";
+export interface achievementsSection {
+  hackathons: {
+    title: string;
+    event: string;
+    year: string;
+    description: string;
+    certificateUrl?: string;
+  }[];
+  certifications: {
+    title: string;
+    issuer: string;
+    year: string;
+    description: string;
+    certificateUrl?: string;
+  }[];
+}
 import { ExternalLink } from "lucide-react";
 
 export default function Achievements({

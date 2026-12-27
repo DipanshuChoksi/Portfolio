@@ -1,6 +1,24 @@
 "use client";
 
-import { projectSection } from "@/interfaces";
+export interface project {
+  title: string;
+  description: string;
+  problem?: string;
+  engineering?: string;
+  image: string;
+  tags: string[];
+  slug?: string;
+  links: {
+    github: string;
+    live: string;
+  };
+  status: "Active" | "WIP";
+}
+
+export interface projectSection {
+  description: string;
+  projects: project[];
+}
 import { Layers } from "lucide-react";
 
 export default function Projects({ projectsContent }: { projectsContent: projectSection }) {
@@ -19,7 +37,7 @@ export default function Projects({ projectsContent }: { projectsContent: project
         {featured ? (
           <article className="grid overflow-hidden rounded-xl border border-border/70 bg-card/40 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
             <div className="relative overflow-hidden bg-muted/30 p-4">
-              {featured.image && featured.image !== "/placeholder.svg" ? (
+              {featured.image && featured.image !== "/images/placeholder.svg" ? (
                 <img
                   src={featured.image}
                   alt={`${featured.title} project preview`}

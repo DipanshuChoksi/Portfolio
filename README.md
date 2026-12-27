@@ -6,7 +6,7 @@ A clean, fast, single-page developer portfolio built with **Next.js (App Router)
 
 ## Sections
 
-- **Hero** — Introduction, role, resume download (`/Resume_Dipanshu_Choksi.pdf`), and 2025 hackathon podium highlights
+- **Hero** — Introduction, role, resume link (`/documents/Resume_Dipanshu_Choksi.pdf`), and actions
 - **Experience** — Software Engineering Intern at Amitaujas LLP (Hire Comfort & TinyAdds)
 - **Projects** — Featured and secondary engineering projects with tech stack tags and links
 - **Achievements** — Hackathon podium finishes with linked certificate previews
@@ -47,13 +47,24 @@ npm run dev
 ```
 app/
   (main)/
+    connect/page.tsx  # Contact page (POST /api/contact)
     layout.tsx        # Header & Footer layout
     page.tsx          # Homepage
+  api/contact/        # SMTP email handler (nodemailer)
   layout.tsx          # Root layout, theme provider & toaster
-components/           # Section and UI components
+components/
+  sections/           # Homepage sections & exported TypeScript interfaces
+  layout/             # header, footer, mobile-nav, settings-menu
+  shared/             # reveal, hero-spotlight, theme-provider, typewriter-role
+  ui/                 # Reusable UI primitives (button, navigation-menu, sheet)
 consts/index.ts       # Portfolio content & navigation links
-interfaces/           # TypeScript interfaces
+hooks/                # useIntersectionOberver for active section tracking
 lib/utils.ts          # Classname utility (cn)
-public/               # Static assets, resume PDF & certificate images
-styles/globals.css    # Global styles & animations
+public/
+  certificates/       # Hackathon & course certificates
+  documents/          # Resume PDF
+  icons/              # Social SVG icons
+  images/             # Portrait & placeholder images
+  projects/           # Project screenshots
+styles/globals.css    # Global styles, theme tokens & animations
 ```

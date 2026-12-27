@@ -26,14 +26,14 @@ Personal portfolio website for Dipanshu Choksi (Backend & AI Software Engineer),
   - `contact/route.ts` — `POST` handler using `nodemailer` and SMTP env vars to send contact form submissions to `dipanshuchoksi@gmail.com`.
 - **Content & Assets**:
   - All portfolio copy, navigation links (`navLinks`), experience, projects, achievements, skills, and education live in `consts/index.ts`.
-  - Static assets (resume PDF `/Resume_Dipanshu_Choksi.pdf`, certificate images, project screenshots) live in `public/`.
+  - Static assets live under `public/` (`documents/Resume_Dipanshu_Choksi.pdf`, `certificates/`, `icons/`, `images/`, `projects/`).
 
 ## High-Signal Conventions
 
 - **Styling**: Tailwind CSS v4 (`styles/globals.css`), `cn()` helper in `lib/utils.ts`.
 - **Hover Underlines**: Links use `.nav-link-underline` (defined in `styles/globals.css`) for animated underline transitions; active nav items add `.active`.
 - **Empty Links**: Project, achievement, and certification links that are empty, `"#"`, or `"/#"` are hidden.
-- **Scroll & Motion**: `Reveal` (`components/reveal.tsx`) handles one-time `IntersectionObserver` entrance animations.
+- **Scroll & Motion**: `Reveal` (`components/shared/reveal.tsx`) handles one-time `IntersectionObserver` entrance animations.
 
 ## Directory Ownership
 
@@ -42,9 +42,11 @@ Personal portfolio website for Dipanshu Choksi (Backend & AI Software Engineer),
 | `app/layout.tsx` | Root layout, metadata, `ThemeProvider`, `Toaster`, `Analytics` |
 | `app/(main)/` | Public pages (`page.tsx`, `connect/page.tsx`, `layout.tsx`) |
 | `app/api/contact/` | `POST /api/contact` SMTP email handler (`nodemailer`) |
-| `components/` | Section components, `header.tsx`, `mobile-nav.tsx`, `footer.tsx`, `reveal.tsx`, `ui/` |
+| `components/sections/` | Homepage sections (`hero`, `about`, `experience`, `projects`, `achievements`, `skills`, `education`, `certifications`) and their exported TypeScript interfaces |
+| `components/layout/` | `header.tsx`, `footer.tsx`, `mobile-nav.tsx`, `settings-menu.tsx` |
+| `components/shared/` | `reveal.tsx`, `hero-spotlight.tsx`, `theme-provider.tsx`, `typewriter-role.tsx` |
+| `components/ui/` | Reusable UI primitives (`button.tsx`, `navigation-menu.tsx`, `sheet.tsx`) |
 | `consts/index.ts` | All static portfolio content & `navLinks` |
-| `interfaces/index.ts` | TypeScript interfaces |
 | `lib/utils.ts` | `cn()` classname utility |
 | `hooks/` | `useIntersectionOberver.tsx` for active section tracking |
-| `public/` | Resume PDF, certificate images, project screenshots, icons |
+| `public/` | Organized assets: `certificates/`, `documents/`, `icons/`, `images/`, `projects/` |

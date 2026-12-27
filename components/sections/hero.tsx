@@ -1,7 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
-import { heroSection } from "@/interfaces";
-import { TypewriterRole } from "@/components/typewriter-role";
+import type { ForwardRefExoticComponent, RefAttributes } from "react";
+import type { LucideProps } from "lucide-react";
+import { TypewriterRole } from "@/components/shared/typewriter-role";
+
+export interface heroSection {
+  name: string;
+  role: string;
+  image_path: string;
+  description: string;
+  call_to_action: {
+    name: string;
+    url: string;
+    icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>;
+  }[];
+}
 
 export default function Hero({ heroContent }: { heroContent: heroSection }) {
   return (
@@ -40,7 +53,7 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
 
             <div className="flex w-full md:w-auto flex-col md:flex-row items-center md:justify-start gap-4 md:gap-6">
               <a
-                href="/Resume_Dipanshu_Choksi.pdf"
+                href="/documents/Resume_Dipanshu_Choksi.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full md:w-auto inline-flex items-center justify-center rounded-md text-label font-semibold transition-all h-12 px-6 whitespace-nowrap active:scale-[0.97] active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary text-primary-foreground hover:bg-brand hover:text-background"

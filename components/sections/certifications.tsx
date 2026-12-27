@@ -1,4 +1,4 @@
-import { achievementsSection } from "@/interfaces";
+import type { achievementsSection } from "./achievements";
 import { ExternalLink } from "lucide-react";
 
 export default function Certifications({
