@@ -1,3 +1,5 @@
+Add the Google app password before pushing it.
+
 # Portfolio — Dipanshu Choksi
 
 A clean, fast, single-page developer portfolio built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**.

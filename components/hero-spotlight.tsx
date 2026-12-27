@@ -26,7 +26,7 @@ export function HeroSpotlight() {
       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/hero:opacity-100 motion-reduce:hidden"
       style={{
         background:
-          "radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), hsl(var(--primary) / 0.06), transparent 60%)",
+          "radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), color-mix(in oklch, var(--blue-button) 7%, transparent), transparent 60%)",
       }}
     />
   );

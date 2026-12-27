@@ -21,75 +21,63 @@ export default function Experience({
   return (
     <section
       id="experience"
-      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
+      className="relative section-padding snap-start"
     >
-      <div className="mx-auto max-w-6xl w-full">
+      <div className="site-container">
         {/* Section Header */}
-        <div className="mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
+        <div className="mb-8">
+          <p className="text-label text-brand mb-2">02</p>
+          <h2 className="text-section-title font-extrabold tracking-tight text-foreground">
             {experienceContent.title || "Experience"}
           </h2>
-          <div className="h-1 w-16 bg-primary rounded-full mb-2"></div>
-          <p className="text-muted-foreground text-xs sm:text-sm">
-            {experienceContent.description}
-          </p>
         </div>
 
-        {/* Experience Cards */}
-        <div className="space-y-4">
+        {/* Experience Timeline */}
+        <div className="relative border-l border-border pl-6 space-y-8">
           {experienceContent.items.map((item) => (
-            <div
+            <article
               key={`${item.company}-${item.duration}`}
-              className="rounded-xl border border-[#242424] bg-card/60 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
+              className="relative"
             >
-              <div>
-                {/* Top Row: Company Badge & Duration */}
-                <div className="flex items-center justify-between gap-4 mb-2.5">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
-                    {item.company}
-                  </span>
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {item.duration}
-                  </span>
-                </div>
+              <span
+                className="absolute -left-[29px] top-2 h-2.5 w-2.5 rounded-full bg-brand ring-4 ring-background"
+                aria-hidden="true"
+              />
 
-                {/* Role */}
-                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground mb-2">
-                  {item.role}
-                </h3>
-
-                {/* Summary */}
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
-                  {item.summary}
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <p className="text-label font-semibold text-brand uppercase tracking-wider">
+                  {item.company}
                 </p>
-
-                {/* Highlights */}
-                <div className="space-y-2 mb-4">
-                  {item.highlights.map((point, idx) => (
-                    <p
-                      key={idx}
-                      className="text-xs sm:text-sm text-muted-foreground leading-relaxed"
-                    >
-                      {point}
-                    </p>
-                  ))}
-                </div>
+                <span className="text-label text-muted-foreground tabular-nums">
+                  {item.duration}
+                </span>
               </div>
 
-              {/* Tech Tags */}
+              <h3 className="text-card-title font-bold tracking-tight text-foreground mb-2">
+                {item.role}
+              </h3>
+
+              <p className="text-body text-muted-foreground mb-4">
+                {item.summary}
+              </p>
+
+              <ul className="list-disc pl-5 space-y-2 mb-4 max-w-prose marker:text-brand">
+                {item.highlights.map((point, idx) => (
+                  <li
+                    key={idx}
+                    className="text-body text-muted-foreground"
+                  >
+                    {point}
+                  </li>
+                ))}
+              </ul>
+
               {item.tags && item.tags.length > 0 && (
-                <div className="mt-auto pt-3 border-t border-[#242424]/60 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 text-[11px] rounded-full bg-muted/70 text-foreground border border-border/40 font-medium transition-colors hover:border-foreground/60 cursor-default"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-label text-muted-foreground">
+                  {item.tags.join(" · ")}
+                </p>
               )}
-            </div>
+            </article>
           ))}
         </div>
       </div>

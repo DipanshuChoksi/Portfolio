@@ -1,22 +1,20 @@
-import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { heroSection } from "@/interfaces";
 import { TypewriterRole } from "@/components/typewriter-role";
-import { HeroSpotlight } from "@/components/hero-spotlight";
 
 export default function Hero({ heroContent }: { heroContent: heroSection }) {
   return (
     <section
       id="hero"
-      className="group/hero relative min-h-[calc(100svh-3.5rem)] md:h-[calc(100vh-3.5rem)] flex flex-col justify-center items-center snap-start px-4 sm:px-6 lg:px-8 md:py-0 overflow-hidden"
+      className="group/hero relative min-h-[calc(100svh-3.5rem)] flex flex-col justify-center items-center snap-start section-padding overflow-hidden"
     >
-      <HeroSpotlight />
-      <div className="mx-auto max-w-6xl w-full -mt-10 md:-mt-16">
-        <div className="flex flex-col md:grid md:grid-cols-2 gap-3 sm:gap-8 md:gap-16 items-center justify-center">
+      {/* <HeroSpotlight /> */}
+      <div className="site-container">
+        <div className="flex flex-col md:grid md:grid-cols-2 gap-8 md:gap-16 items-center justify-center">
           {/* Avatar */}
           <div className="flex items-center justify-center md:justify-end order-first md:order-last animate-in slide-in-from-top-6 md:slide-in-from-right-8 fade-in duration-1000 delay-150 fill-mode-both">
-            <div className="relative flex items-center justify-center h-37 w-37 sm:h-52 sm:w-52 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full bg-linear-to-br from-primary/5 to-accent/5 p-1.5 sm:p-2.5 md:p-3.5 shadow-sm md:shadow-md shadow-primary/3">
+            <div className="relative flex items-center justify-center h-48 w-48 sm:h-56 sm:w-56 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full bg-linear-to-br from-primary/5 to-accent/5 p-1.5 sm:p-2.5 md:p-3.5 shadow-sm md:shadow-md shadow-primary/3">
               <Image
                 src={heroContent.image_path}
                 alt="Portrait of Dipanshu Choksi"
@@ -30,33 +28,36 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
 
           {/* Hero Text & Actions */}
           <div className="flex flex-col justify-center items-center md:items-start text-center md:text-left animate-in slide-in-from-bottom-6 fade-in duration-1000">
-            <h1 className="text-[2.25rem] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+            <h1 className="text-hero-title font-extrabold tracking-tight">
               {heroContent.name}
             </h1>
-            <p className="mt-2 mb-3 sm:mb-4 text-lg sm:text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-linear-to-r from-primary/80 to-primary/60 min-h-7 sm:min-h-9">
+            <p className="mt-3 mb-4 text-card-title font-semibold text-brand min-h-8">
               <TypewriterRole role={heroContent.role} />
             </p>
-            <p className="mb-6 sm:mb-7 max-w-md text-[16px] sm:text-[17px] text-muted-foreground leading-[1.6]">
+            <p className="mb-8 max-w-md text-body text-muted-foreground">
               {heroContent.description}
             </p>
 
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-4">
+            <div className="flex w-full md:w-auto flex-col md:flex-row items-center md:justify-start gap-4 md:gap-6">
               <a
                 href="/Resume_Dipanshu_Choksi.pdf"
-                download="Resume_Dipanshu_Choksi.pdf"
-                className="inline-flex items-center justify-center rounded-full text-sm font-semibold transition-all h-12 px-6 whitespace-nowrap active:scale-[0.97] active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary text-primary-foreground shadow-md hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-0.5"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full md:w-auto inline-flex items-center justify-center rounded-md text-label font-semibold transition-all h-12 px-6 whitespace-nowrap active:scale-[0.97] active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary text-primary-foreground hover:bg-brand hover:text-background"
               >
                 Resume
               </a>
-              {heroContent.call_to_action.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.url}
-                  className="inline-flex items-center justify-center rounded-full text-sm font-semibold transition-all h-12 px-6 whitespace-nowrap active:scale-[0.97] active:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background border border-input bg-background hover:bg-accent/10 hover:text-primary hover:border-primary/50"
-                >
-                  {item.name}
-                </Link>
-              ))}
+              <div className="flex items-center justify-center gap-6">
+                {heroContent.call_to_action.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.url}
+                    className="nav-link-underline text-label font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* <p className="mt-5 text-xs sm:text-sm text-muted-foreground/80 tracking-wide">
@@ -64,19 +65,6 @@ export default function Hero({ heroContent }: { heroContent: heroSection }) {
             </p> */}
           </div>
         </div>
-      </div>
-
-      {/* Animated Scroll Down Indicator */}
-      <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex items-center justify-center">
-        <Link
-          href="/#experience"
-          aria-label="Scroll down"
-          className="group inline-flex items-center text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-neutral-400 hover:text-foreground transition-all duration-300 animate-bounce focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full px-3 py-1.5"
-        >
-          <span className="group-hover:text-primary transition-colors">
-            Scroll down
-          </span>
-        </Link>
       </div>
     </section>
   );

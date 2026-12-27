@@ -7,7 +7,6 @@ export const aboutContent = [
 ];
 
 export const navLinks: NavItem[] = [
-  { href: "/#hero", label: "Hero" },
   { href: "/#about", label: "About" },
   {
     label: "Highlights",
@@ -88,10 +87,10 @@ export const achievementsContent = {
   hackathons: [
     {
       title: "Winner",
-      event: "HackITM Company Edition Hackathon",
+      event: "HackITM Hackathon",
       year: "2025",
       description:
-        "Led a team to build One Candidate, One Profile, an AI-powered system that matches candidates to job descriptions through resume parsing and semantic analysis.",
+        "Led a team to build an AI system matching candidates to job descriptions via resume parsing and semantic analysis.",
       certificateUrl: "#",
     },
     {
@@ -123,7 +122,7 @@ export const achievementsContent = {
     {
       title: "NamasteNodeJS",
       issuer: "Namaste Dev",
-      year: "2024",
+      year: "2025",
       description:
         "Learned to build resilient, well-tested Node.js backends and developed a web app connecting developers based on shared interests.",
       certificateUrl: "/NamasteNodeJS.png",
@@ -133,7 +132,7 @@ export const achievementsContent = {
       issuer: "TakeUForward",
       year: "2026",
       description:
-        "Currently practicing data structures, algorithms, and aptitude problems to strengthen analytical thinking and problem-solving.",
+        "Completed data structures, algorithms, and aptitude coursework to strengthen analytical thinking and problem-solving.",
       certificateUrl: "/certificateTUF.pdf",
     },
   ],
@@ -243,7 +242,7 @@ export const heroContent = {
   name: "Dipanshu Choksi",
   role: "Software Engineer",
   image_path: "/me.jpeg",
-  description: "I build the backend systems behind AI products",
+  description: "I build the backend systems behind AI products.",
   call_to_action: [
     { name: "View My Work", url: "#projects", icon: Briefcase },
     {

@@ -22,8 +22,8 @@ function formatText(text: string) {
             return (
               <a
                 key={i}
-                href="mailto:dipanshuchoksi@gmail.com"
-                className="nav-link-underline inline-block text-foreground/90 hover:text-foreground transition-colors"
+                href="/connect"
+                className="nav-link-underline inline-block text-brand hover:opacity-80 transition-opacity"
               >
                 {part}
               </a>
@@ -47,17 +47,17 @@ export default function About({ aboutContent }: { aboutContent: aboutSection }) 
   return (
     <section
       id="about"
-      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
+      className="relative section-padding snap-start"
     >
-      <div className="mx-auto max-w-6xl w-full">
-        <div className="mb-10 animate-in slide-in-from-bottom-8 fade-in duration-1000">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-3xl lg:text-3xl mb-4 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
+      <div className="site-container">
+        <div className="mb-8 animate-in slide-in-from-bottom-8 fade-in duration-1000">
+          <p className="text-label text-brand mb-2">01</p>
+          <h2 className="text-section-title font-extrabold tracking-tight text-foreground">
             About Me
           </h2>
-          <div className="h-1.5 w-20 bg-primary rounded-full"></div>
         </div>
 
-        <div className="max-w-195 flex flex-col gap-6 text-[17px] sm:text-[18px] leading-[1.75] text-muted-foreground">
+        <div className="max-w-prose flex flex-col gap-6 text-body text-muted-foreground">
           {aboutContent.map((para, idx) => (
             <div key={idx}>
               {formatText(para)}

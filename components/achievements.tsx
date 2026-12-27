@@ -20,109 +20,55 @@ export default function Achievements({
   return (
     <section
       id="achievements"
-      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 snap-start"
+      className="relative section-padding snap-start"
     >
-      <div className="mx-auto max-w-6xl w-full">
+      <div className="site-container">
         {/* Section Header */}
-        <div className="mb-5 sm:mb-6 animate-in slide-in-from-bottom-8 fade-in duration-1000">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-transparent bg-clip-text bg-linear-to-r from-primary to-primary/80 inline-block">
+        <div className="mb-8 animate-in slide-in-from-bottom-8 fade-in duration-1000">
+          <p className="text-label text-brand mb-2">04</p>
+          <h2 className="text-section-title font-extrabold tracking-tight text-foreground">
             Achievements
           </h2>
-          <div className="h-1 w-16 bg-primary rounded-full mb-2"></div>
-          <p className="text-muted-foreground text-xs sm:text-sm">
-            Competitions, challenges, and milestones.
-          </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="space-y-3">
-          {/* Featured Card */}
-          {featured && (
-            <div className="rounded-xl border border-[#242424] bg-card/60 backdrop-blur-md p-5 sm:p-6 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between relative overflow-hidden group">
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-2.5">
-                  <div className="flex items-center gap-2">
-                    {/* <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
-                      FEATURED
-                    </span> */}
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
-                      {featured.badge}
-                    </span>
-                  </div>
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {featured.year}
-                  </span>
-                </div>
-
-                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground mb-2">
-                  {featured.heading}
-                </h3>
-
-                <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl mb-4">
-                  {featured.description}
-                </p>
+        {/* Achievements Grid (open top-bordered columns, no card boxes) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {items.map((item, idx) => (
+            <article
+              key={idx}
+              className="flex flex-col border-t-2 border-border hover:border-brand transition-colors pt-4"
+            >
+              <div className="flex items-baseline justify-between gap-2 mb-2">
+                <span className="text-label uppercase font-semibold tracking-wider text-brand">
+                  {item.badge}
+                </span>
+                <span className="text-label text-muted-foreground tabular-nums">
+                  {item.year}
+                </span>
               </div>
 
-              {featured.certificateUrl && featured.certificateUrl !== "#" && featured.certificateUrl !== "/#" ? (
-                <div className="mt-auto pt-3 border-t border-[#242424]/60">
+              <h3 className="text-card-title font-bold tracking-tight text-foreground mb-2">
+                {item.heading}
+              </h3>
+
+              <p className="text-body text-muted-foreground mb-4">
+                {item.description}
+              </p>
+
+              {item.certificateUrl && item.certificateUrl !== "#" && item.certificateUrl !== "/#" ? (
+                <div className="mt-auto">
                   <a
-                    href={featured.certificateUrl}
+                    href={item.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors nav-link-underline"
+                    className="inline-flex items-center text-label font-medium text-brand hover:opacity-80 transition-opacity nav-link-underline whitespace-nowrap"
                   >
-                    View Certificate
+                    Certificate
                   </a>
                 </div>
-              ) : (
-                <div className="mt-auto" />
-              )}
-            </div>
-          )}
-
-          {/* Secondary Cards Grid (3 Columns on Desktop to fit on one screen) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-            {remaining.map((item, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-[#242424] bg-card/40 backdrop-blur-md p-4 transition-colors duration-200 motion-reduce:transition-none hover:border-[#414141] flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground/90 bg-muted/60 px-2 py-0.5 rounded-sm border border-[#242424]">
-                      {item.badge}
-                    </span>
-                    <span className="text-xs text-muted-foreground tabular-nums">
-                      {item.year}
-                    </span>
-                  </div>
-
-                  <h4 className="text-sm sm:text-base font-bold text-foreground mb-1.5 line-clamp-1">
-                    {item.heading}
-                  </h4>
-
-                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 mb-3">
-                    {item.description}
-                  </p>
-                </div>
-
-                {item.certificateUrl && item.certificateUrl !== "#" && item.certificateUrl !== "/#" ? (
-                  <div className="mt-auto pt-3 border-t border-[#242424]/60">
-                    <a
-                      href={item.certificateUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors nav-link-underline"
-                    >
-                      View Certificate
-                    </a>
-                  </div>
-                ) : (
-                  <div className="mt-auto" />
-                )}
-              </div>
-            ))}
-          </div>
+              ) : null}
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,5 +1,7 @@
 # Portfolio — OpenCode Agent Guide
 
+Personal portfolio website for Dipanshu Choksi (Backend & AI Software Engineer), built with Next.js App Router, TypeScript, and Tailwind CSS v4.
+
 ## Developer Commands (root)
 
 | Command | Does |
@@ -11,17 +13,6 @@
 | `npm run format:check` | Check Prettier formatting |
 | `npm run format:write` | Auto-format with Prettier |
 
-## Environment Variables
-
-Create `.env.local` (gitignored) for the contact form (`POST /api/contact`) and metadata base URL:
-
-```env
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your_email@gmail.com
-SMTP_PASS=your_app_password
-NEXT_PUBLIC_SITE_URL=https://dipanshuchoksi.dev
-```
 
 ## Architecture Overview
 
@@ -42,7 +33,7 @@ NEXT_PUBLIC_SITE_URL=https://dipanshuchoksi.dev
 - **Styling**: Tailwind CSS v4 (`styles/globals.css`), `cn()` helper in `lib/utils.ts`.
 - **Hover Underlines**: Links use `.nav-link-underline` (defined in `styles/globals.css`) for animated underline transitions; active nav items add `.active`.
 - **Empty Links**: Project, achievement, and certification links that are empty, `"#"`, or `"/#"` are hidden.
-- **Scroll & Motion**: `Reveal` (`components/reveal.tsx`) handles one-time `IntersectionObserver` entrance animations; `SnapEnforcer` (`components/snap-enforcer.tsx`) applies `snap-y snap-proximity` on the homepage.
+- **Scroll & Motion**: `Reveal` (`components/reveal.tsx`) handles one-time `IntersectionObserver` entrance animations.
 
 ## Directory Ownership
 

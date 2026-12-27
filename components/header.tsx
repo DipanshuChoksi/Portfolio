@@ -32,17 +32,14 @@ export default function Header() {
         isPastHero && "shadow-sm"
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container px-6">
         <div className="flex items-center justify-between gap-4 font-medium">
           {/* Logo */}
           <Link
             href="/"
-            className="group text-lg font-medium md:text-xl whitespace-nowrap transition-all duration-300 hover:scale-105"
+            className="text-card-title font-semibold tracking-tight text-foreground whitespace-nowrap hover:text-brand transition-colors"
           >
-            <span className="text-primary group-hover:text-accent transition-colors">{"< "}</span>
-            <span className="text-foreground tracking-tight">dipanshu</span>
-            <span className="hidden sm:inline text-primary group-hover:text-accent transition-colors">choksi</span>
-            <span className="text-primary group-hover:text-accent transition-colors">{" />"}</span>
+            Dipanshu<span className="hidden sm:inline"> Choksi</span>
           </Link>
 
           {/* Desktop Navigation */}
